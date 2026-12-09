@@ -57,6 +57,9 @@ Nube U4: Hugging Face Spaces (Docker Space, CPU gratuito, sin metodo de pago).
 Google Cloud Run descartado en F0: el alta exige cuenta de facturacion con verificacion
 de pago, incompatible con costo cero (RNF3). Evidencia: resultados_u4/evidencia_alta_gcp_requerimiento_pago.png
 
+GPU local: NVIDIA GeForce RTX 4060 Laptop, 8 GB VRAM, junto al i7-13620H.
+Entrenamiento oficial de YOLO: local via Jupyter en VS Code (decision D10).
+
 ---
 
 ## 3. Estado de fases
@@ -164,6 +167,12 @@ D9 — Plataforma final: Render Web Service (plan free, sin metodo de pago).
   se convierte a ONNX con tf2onnx desde saved_model_final/ y ambos modelos corren
   con ONNX Runtime, para caber en los 512 MB de RAM del plan free.
   Plan B si Render exigiera tarjeta: PythonAnywhere free con adaptador WSGI.
+
+D10 — Entrenamiento oficial de YOLOv8n: local, en la RTX 4060 Laptop (8 GB VRAM),
+  mediante notebook Jupyter en VS Code con el kernel del venv. Colab gratuito queda
+  como plan B documentado y como ruta de reproduccion para integrantes sin GPU.
+  El notebook detecta el dispositivo automaticamente. Reformula la nota de entorno
+  de F0 que decia "no se entrenara YOLO en local".
   
 
 ---
@@ -199,6 +208,13 @@ notebooks/U4A3_proyecto.ipynb ......... notebook de la unidad
 resultados_u4/ ........................ metricas, figuras, evidencias
 docs/arquitectura.md .................. endpoints, solicitudes, respuestas, diagrama
 docs/U4A3.22ISC006.pdf ................ reporte final
+
+Repo GitHub: https://github.com/HdNAEliud/vigia-epp (rama main)
+URL publica: https://vigia-epp.onrender.com (Render, instancia free)
+Commit desplegado: e531c47
+Build Render: 36 s de clone a live (2026-12-09, 06:04:46 a 06:05:22 UTC)
+Puerto inyectado por Render: 10000 (la API lo toma de la variable PORT)
+Health check de plataforma: GET /health cada 5 s, configurado en el servicio
 
 ---
 
@@ -251,7 +267,8 @@ ensayo. No dejarlos al ultimo dia.
 [ ] Conseguir video real de obra para F5 (fuente y licencia)
 [ ] Logo institucional para portada del reporte
 [ ] Decidir si Firestore entra en el alcance (D6)
-
+[ ] Copiar dataset a data/ y confirmar conteos 1124/60/20
+[ ] Torch CUDA verificado en el venv (True + nombre de GPU)
 
 ---
 
@@ -292,7 +309,7 @@ F6 — Reporte, presentacion y ensayo
 
 ## 10. Bitacora de sesiones
 
-2026-12-09 | Qwen + Takis | F0 iniciada. Revisados U1, U2, U3, Documento Maestro,
+  2026-12-09 | Qwen + Takis | F0 iniciada. Revisados U1, U2, U3, Documento Maestro,
   Guia y Ficha. Firmadas decisiones D1-D7 de U4: dos etapas YOLO + asociacion,
   CNN de U3 conservada como respaldo, NO RNN con memoria temporal en backend,
   contenedor unico FastAPI + estaticos, YOLO en ONNX Runtime, SQLite con
@@ -300,12 +317,23 @@ F6 — Reporte, presentacion y ensayo
   Reordenadas las fases para desplegar en F1 en lugar de al final.
   Creado este PROYECTO.md.
 
-2026-12-09 | Qwen + Takis | F0 cerrada: bloque 0.2 verificado (TF 2.21.0, carga de
+  2026-12-09 | Qwen + Takis | F0 cerrada: bloque 0.2 verificado (TF 2.21.0, carga de
   cnn_final.keras con salida (None, 5), config con 12 claves).
-2026-12-09 | Qwen + Takis | D8 firmada: Hugging Face Spaces sustituye a Cloud Run tras
+  2026-12-09 | Qwen + Takis | D8 firmada: Hugging Face Spaces sustituye a Cloud Run tras
   el requerimiento de pago en el alta de GCP (captura guardada como evidencia). D7
   reformulada a despertar el Space antes de capturas y demo.
 
   2026-12-09 | Qwen + Takis | D8 descartada con evidencia: HF Spaces free ya no corre
   Docker. D9 firmada: Render free como plataforma final, contenedor onnxruntime-only,
   CNN de U3 convertida a ONNX desde saved_model_final/.
+
+  2026-12-09 | Qwen + Takis | F1 cerrada: servicio live en https://vigia-epp.onrender.com
+  con instancia free de Render. /health 200 OK verificado desde PC y desde celular.
+  Build de 36 s, puerto inyectado 10000 respetado por api/config.py. Criterio 3 de la
+  rubrica asegurado con el esqueleto; los modelos entran en F2 y F3.
+  2026-12-09 | Qwen + Takis | F2 iniciada con bloques 2.1 (dataset a Drive) y 2.2 (CNN
+  de U3 convertida a ONNX y verificada numericamente).
+
+  2026-12-09 | Qwen + Takis | D10 firmada: entrenamiento oficial local en RTX 4060 Laptop;
+  Colab queda como plan B y ruta para integrantes sin GPU. Bloque 2.1 reformulado:
+  dataset copiado a data/ con ruta relativa, se cancela zip y subida a Drive.
