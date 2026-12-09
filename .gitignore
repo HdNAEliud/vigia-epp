@@ -1,0 +1,36 @@
+# Entorno
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset (pesado, no va al repo)
+data/train/
+data/valid/
+data/test/
+data/*.zip
+data.yaml
+
+# Modelos entrenados (pesados)
+models/*.pt
+models/*.keras
+models/saved_model_final/
+*.onnx
+!models/*.onnx
+
+# Resultados de entrenamiento Colab
+runs/
+wandb/
+
+# Base de datos local
+*.db
+*.sqlite3
+
+# Secretos
+.env
+*.json.key
+google-credentials.json
+
+# Sistema
+.DS_Store
+Thumbs.dbcopiador de rutas (ignorar).md

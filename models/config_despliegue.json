@@ -1,0 +1,20 @@
+{
+  "modelo": "MobileNetV2 (transferencia de conocimiento + fine-tuning)",
+  "img_size": 160,
+  "clases": [
+    "Gloves",
+    "Goggles",
+    "Hardhat",
+    "People",
+    "Safety Vest"
+  ],
+  "normalizacion": "Rescaling(1/127.5, offset=-1) incluida en el modelo",
+  "entrada": "tensor float32 (1, H, W, 3) en rango [0, 255]",
+  "salida": "sigmoid multi-etiqueta (1, 5)",
+  "umbral_actual": 0.5,
+  "precision": "float32",
+  "tensorflow": "2.21.0",
+  "tamano_keras_mb": 20.8,
+  "latencia_cpu_media_ms": 92.8,
+  "latencia_e2e_cpu_media_ms": 97.1
+}
