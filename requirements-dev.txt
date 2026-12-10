@@ -1,6 +1,11 @@
+# torch/torchvision requieren --extra-index-url https://download.pytorch.org/whl/cu126
+# en instalacion limpia (D10: local RTX 4060; Colab solo plan B).
 ipykernel==7.4.0
+onnx==1.23.2
 onnxruntime==1.20.1
 opencv-python==5.1.0.95
+pyyaml==6.0.4
+tf2onnx==1.17.0
 torch==2.14.1+cu126
 torchvision==0.29.1+cu126
 ultralytics==8.4.231

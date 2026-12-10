@@ -1,0 +1,63 @@
+{
+  "protocolo": "conf>=0.5, IoU>=0.5, nivel objeto",
+  "split": "test",
+  "imagenes": 20,
+  "por_clase": [
+    {
+      "clase": "Gloves",
+      "gt": 10,
+      "tp": 9,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526316
+    },
+    {
+      "clase": "Goggles",
+      "gt": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "clase": "Hardhat",
+      "gt": 15,
+      "tp": 11,
+      "fp": 8,
+      "fn": 4,
+      "precision": 0.5789473684210527,
+      "recall": 0.7333333333333333,
+      "f1": 0.6470588235294117
+    },
+    {
+      "clase": "People",
+      "gt": 3,
+      "tp": 0,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "clase": "Safety Vest",
+      "gt": 16,
+      "tp": 9,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.8181818181818182,
+      "recall": 0.5625,
+      "f1": 0.6666666666666666
+    }
+  ],
+  "ultralytics_test": {
+    "metrics/precision(B)": 0.9337430794805694,
+    "metrics/recall(B)": 0.5659438514824976,
+    "metrics/mAP50(B)": 0.6662679225199021,
+    "metrics/mAP50-95(B)": 0.39537671406896113
+  }
+}

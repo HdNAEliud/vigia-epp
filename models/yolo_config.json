@@ -1,0 +1,169 @@
+{
+  "artefacto": "models/yolo_epp.onnx",
+  "task": "detect",
+  "nc": 5,
+  "clases": [
+    "Gloves",
+    "Goggles",
+    "Hardhat",
+    "People",
+    "Safety Vest"
+  ],
+  "imgsz": 640,
+  "opset": 17,
+  "precision": "float32",
+  "entrada": {
+    "nombre": "images",
+    "shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "preprocesamiento": "letterbox 640 (auto=False, stride 32, pad 114), BGR->RGB, /255, NCHW"
+  },
+  "salida": {
+    "nombre": "output0",
+    "shape": [
+      1,
+      9,
+      8400
+    ],
+    "layout": "[1, 4+nc, anclas]: xywh en px del letterbox + confianza por clase; NMS en backend"
+  },
+  "umbrales_produccion": {
+    "conf_epp": 0.5,
+    "conf_persona": 0.25,
+    "iou_nms": 0.45,
+    "estado": "provisionales",
+    "justificacion": "Costo asimetrico (Doc. Maestro 3.3): un EPP alucinado produce falso negativo del sistema; un EPP real no detectado produce alerta extra tolerada. Por eso las clases EPP operan con confianza alta. La confianza baja de persona busca cobertura, pero H13 muestra que People del fine-tune no es operativa: la localizacion de personas se resuelve en 2.4.",
+    "calibracion": "F3 sobre validacion, nunca sobre test"
+  },
+  "metricas_test": {
+    "protocolo": "conf>=0.5, IoU>=0.5, nivel objeto",
+    "split": "test",
+    "imagenes": 20,
+    "por_clase": [
+      {
+        "clase": "Gloves",
+        "gt": 10,
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526316
+      },
+      {
+        "clase": "Goggles",
+        "gt": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      {
+        "clase": "Hardhat",
+        "gt": 15,
+        "tp": 11,
+        "fp": 8,
+        "fn": 4,
+        "precision": 0.5789473684210527,
+        "recall": 0.7333333333333333,
+        "f1": 0.6470588235294117
+      },
+      {
+        "clase": "People",
+        "gt": 3,
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "clase": "Safety Vest",
+        "gt": 16,
+        "tp": 9,
+        "fp": 2,
+        "fn": 7,
+        "precision": 0.8181818181818182,
+        "recall": 0.5625,
+        "f1": 0.6666666666666666
+      }
+    ],
+    "ultralytics_test": {
+      "metrics/precision(B)": 0.9337430794805694,
+      "metrics/recall(B)": 0.5659438514824976,
+      "metrics/mAP50(B)": 0.6662679225199021,
+      "metrics/mAP50-95(B)": 0.39537671406896113
+    }
+  },
+  "entrenamiento": {
+    "ultralytics": "8.4.231",
+    "torch": "2.14.1+cu126",
+    "pesos_base": "yolov8n.pt, release v8.4.0 de ultralytics/assets (COCO)",
+    "semilla": 42,
+    "imgsz": 640,
+    "batch": 16,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "epochs_corridas": 38,
+    "mejor_epoca": 28,
+    "fitness_mejor": 0.3275,
+    "early_stopping_patience": 10,
+    "tiempo_min_medido": 5.7
+  },
+  "dataset": {
+    "fuente": "Roboflow Universe, jerry-d0irw/ppe-detection-mabqa, version 3",
+    "licencia": "CC BY 4.0",
+    "splits": {
+      "train": 1124,
+      "valid": 60,
+      "test": 20
+    }
+  },
+  "verificacion": {
+    "diferencia_maxima_torch_vs_ort": 0.0010223388671875,
+    "imagenes_verificadas": [
+      "PPE-613-_jpg.rf.2ec47ce5f82b6b91702041106bdb62f7.jpg",
+      "PPE-620-_jpg.rf.d30f85a083ba6144a88b027230ab70fc.jpg",
+      "PPE-672-_jpg.rf.d677b664e181978d15ae40b977b80398.jpg"
+    ],
+    "fecha": "2026-12-10",
+    "descomposicion_h14": [
+      {
+        "imagen": "PPE-613-_jpg.rf.2ec47ce5f82b6b91702041106bdb62f7.jpg",
+        "coords_abs": 0.001129150390625,
+        "coords_rel": 1.7796452830261281e-06,
+        "scores_abs": 1.4007091522216797e-06,
+        "ort_sin_optimizar_abs": 0.00189208984375
+      },
+      {
+        "imagen": "PPE-620-_jpg.rf.d30f85a083ba6144a88b027230ab70fc.jpg",
+        "coords_abs": 0.0010528564453125,
+        "coords_rel": 1.6601540507470117e-06,
+        "scores_abs": 1.0728836059570312e-06,
+        "ort_sin_optimizar_abs": 0.000885009765625
+      },
+      {
+        "imagen": "PPE-672-_jpg.rf.d677b664e181978d15ae40b977b80398.jpg",
+        "coords_abs": 0.000396728515625,
+        "coords_rel": 6.248666150110265e-07,
+        "scores_abs": 8.642673492431641e-07,
+        "ort_sin_optimizar_abs": 0.000946044921875
+      }
+    ],
+    "criterio_aceptacion": "scores_abs <= 1e-4 y coords_rel <= 1e-5 y paridad funcional True; la diferencia absoluta global no es comparable con 2.2 porque la salida mezcla coordenadas en px (0-640) con confianzas (0-1)",
+    "aceptado": true,
+    "resolucion_h14": "Diferencia absoluta global 1.02e-03 explicada por mezcla de escalas en la salida (coordenadas en px 0-640 vs confianzas 0-1). coords_rel max 1.78e-06, scores_abs max 1.40e-06, paridad funcional 3/3. Desactivar optimizaciones de ORT no reduce la diferencia (mismo orden, direcciones mixtas): causa en orden de acumulacion float32 de kernels CPU (oneDNN torch vs MLAS ORT) y variabilidad entre corridas, no defecto de grafo. Aceptado bajo criterio preregistrado: scores_abs<=1e-4, coords_rel<=1e-5, paridad True."
+  },
+  "limitaciones": [
+    "H13: People no operativa en test (mAP50 0.008; TP 0/3 a conf 0.5)",
+    "Goggles sin soporte en test: no evaluable",
+    "Test de 20 imagenes: varianza alta (1 objeto = 6.25 pts de recall en chaleco)"
+  ]
+}
