@@ -1,0 +1,19 @@
+{
+  "imagenes": 80,
+  "imagenes_con_personas": 71,
+  "personas": 121,
+  "cumplidas": 1,
+  "incumplidas": 120,
+  "epp_no_asignadas": 13,
+  "faltantes": {
+    "Safety Vest": 92,
+    "Hardhat": 61,
+    "Gloves": 109
+  },
+  "umbrales": {
+    "conf_epp": 0.5,
+    "conf_persona": 0.25,
+    "iou_nms": 0.45
+  },
+  "nota": "cajas en marco original via postproceso ultralytics sobre ONNX; F3 reimplementara postproceso en ONNX+numpy y verificara paridad de veredictos contra esta evidencia (contrato 2.4c)"
+}

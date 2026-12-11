@@ -32,12 +32,24 @@
     "layout": "[1, 4+nc, anclas]: xywh en px del letterbox + confianza por clase; NMS en backend"
   },
   "umbrales_produccion": {
-    "conf_epp": 0.5,
+    "conf_por_clase": {
+      "Gloves": 0.2,
+      "Goggles": 0.2,
+      "Hardhat": 0.35,
+      "Safety Vest": 0.25
+    },
     "conf_persona": 0.25,
     "iou_nms": 0.45,
-    "estado": "provisionales",
-    "justificacion": "Costo asimetrico (Doc. Maestro 3.3): un EPP alucinado produce falso negativo del sistema; un EPP real no detectado produce alerta extra tolerada. Por eso las clases EPP operan con confianza alta. La confianza baja de persona busca cobertura, pero H13 muestra que People del fine-tune no es operativa: la localizacion de personas se resuelve en 2.4.",
-    "calibracion": "F3 sobre validacion, nunca sobre test"
+    "estado": "calibrado en valid (D12, 2026-12-12); test se evalua una vez al final",
+    "regla_seleccion": "max F1 objeto-level IoU 0.5 con P>=0.85; empate mayor recall; luego menor conf",
+    "excepciones": [
+      "Gloves",
+      "Goggles"
+    ],
+    "historico": {
+      "conf_epp_fijo": 0.5,
+      "motivo_cambio": "recall de chaleco a 0.5 insuficiente (auditoria visual 2.4c)"
+    }
   },
   "metricas_test": {
     "protocolo": "conf>=0.5, IoU>=0.5, nivel objeto",

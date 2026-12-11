@@ -1,0 +1,120 @@
+{
+  "protocolo": "v2 corregido (mapeo indice->nombre en lado GT); metrica extremo a extremo",
+  "acuerdos": 6,
+  "desacuerdos": [
+    {
+      "imagen": "PPE-104-_jpg.rf.fd5bbea25897a06e5a0165679afe41c8.jpg",
+      "veredicto": [
+        "Safety Vest"
+      ],
+      "gt": [
+        "Gloves"
+      ],
+      "causas": [
+        "Gloves:detector_fp",
+        "Safety Vest:detector_miss_conf05"
+      ]
+    },
+    {
+      "imagen": "PPE-162-_jpg.rf.3d743de33b3a1caedf9676c213437542.jpg",
+      "veredicto": [
+        "Safety Vest"
+      ],
+      "gt": [],
+      "causas": [
+        "Safety Vest:detector_miss_conf05"
+      ]
+    },
+    {
+      "imagen": "PPE-170-_jpg.rf.c6004ae27b6b6110fb7c23f332c4c660.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Safety Vest"
+      ],
+      "causas": [
+        "Gloves:detector_miss_conf05"
+      ]
+    },
+    {
+      "imagen": "PPE-254-_jpg.rf.b752d0b6aa78b4d45fcf3fb89a38333f.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "causas": [
+        "Hardhat:gt_parcial"
+      ]
+    },
+    {
+      "imagen": "PPE-517-_jpg.rf.f5181a6b2206c5ca9fa080b8ba667e96.jpg",
+      "veredicto": [
+        "Hardhat",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves"
+      ],
+      "causas": [
+        "Hardhat:detector_miss_conf05"
+      ]
+    },
+    {
+      "imagen": "PPE-546-_jpg.rf.5ca9cc37214753f3a5af65d5b2437f7b.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves"
+      ],
+      "causas": [
+        "Safety Vest:detector_miss_conf05"
+      ]
+    },
+    {
+      "imagen": "PPE-672-_jpg.rf.d677b664e181978d15ae40b977b80398.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "causas": [
+        "Hardhat:detector_fp"
+      ]
+    },
+    {
+      "imagen": "PPE-672-_jpg.rf.d677b664e181978d15ae40b977b80398.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "causas": [
+        "Hardhat:detector_fp"
+      ]
+    }
+  ],
+  "personas_gt_sin_deteccion": 1,
+  "conteo_causas": {
+    "detector_fp": 3,
+    "detector_miss_conf05": 5,
+    "gt_parcial": 1
+  },
+  "nota": "GT People incompleto (H11/H13); el validador de la asociacion es la auditoria visual de 2.4c-5, no esta metrica extremo a extremo"
+}

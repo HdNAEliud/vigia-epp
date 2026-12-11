@@ -1,0 +1,59 @@
+{
+  "portan_tres": 1,
+  "composicion": {
+    "Hardhat": {
+      "portan": 8,
+      "no_portan": 7
+    },
+    "Safety Vest": {
+      "portan": 7,
+      "no_portan": 8
+    },
+    "Gloves": {
+      "portan": 2,
+      "no_portan": 13
+    }
+  },
+  "tabla4": {
+    "antes": {
+      "Hardhat": {
+        "acierto": 7,
+        "miss": 1,
+        "ausencia_ok": 3,
+        "alucinacion": 3
+      },
+      "Safety Vest": {
+        "acierto": 4,
+        "miss": 3,
+        "ausencia_ok": 7,
+        "alucinacion": 0
+      },
+      "Gloves": {
+        "acierto": 1,
+        "miss": 1,
+        "ausencia_ok": 11,
+        "alucinacion": 1
+      }
+    },
+    "d12": {
+      "Hardhat": {
+        "acierto": 7,
+        "miss": 1,
+        "ausencia_ok": 3,
+        "alucinacion": 3
+      },
+      "Safety Vest": {
+        "acierto": 7,
+        "miss": 0,
+        "ausencia_ok": 6,
+        "alucinacion": 1
+      },
+      "Gloves": {
+        "acierto": 2,
+        "miss": 0,
+        "ausencia_ok": 11,
+        "alucinacion": 1
+      }
+    }
+  }
+}

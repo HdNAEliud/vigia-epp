@@ -1,0 +1,85 @@
+{
+  "acuerdos": 9,
+  "desacuerdos": [
+    {
+      "imagen": "PPE-104-_jpg.rf.fd5bbea25897a06e5a0165679afe41c8.jpg",
+      "veredicto": [],
+      "gt": [
+        "Gloves"
+      ],
+      "causas": [
+        "Gloves:detector_fp"
+      ]
+    },
+    {
+      "imagen": "PPE-254-_jpg.rf.b752d0b6aa78b4d45fcf3fb89a38333f.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "causas": [
+        "Hardhat:gt_parcial"
+      ]
+    },
+    {
+      "imagen": "PPE-517-_jpg.rf.f5181a6b2206c5ca9fa080b8ba667e96.jpg",
+      "veredicto": [
+        "Hardhat",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves"
+      ],
+      "causas": [
+        "Hardhat:detector_miss"
+      ]
+    },
+    {
+      "imagen": "PPE-672-_jpg.rf.d677b664e181978d15ae40b977b80398.jpg",
+      "veredicto": [
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "causas": [
+        "Hardhat:detector_fp",
+        "Safety Vest:detector_fp"
+      ]
+    },
+    {
+      "imagen": "PPE-672-_jpg.rf.d677b664e181978d15ae40b977b80398.jpg",
+      "veredicto": [
+        "Safety Vest",
+        "Gloves"
+      ],
+      "gt": [
+        "Gloves",
+        "Hardhat",
+        "Safety Vest"
+      ],
+      "causas": [
+        "Hardhat:detector_fp"
+      ]
+    }
+  ],
+  "personas_gt_sin_deteccion": 1,
+  "causas": {
+    "detector_fp": 4,
+    "gt_parcial": 1,
+    "detector_miss": 1
+  },
+  "umbrales": {
+    "Gloves": 0.2,
+    "Goggles": 0.2,
+    "Hardhat": 0.35,
+    "Safety Vest": 0.25
+  }
+}

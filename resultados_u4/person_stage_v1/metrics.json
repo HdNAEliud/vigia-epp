@@ -1,0 +1,40 @@
+{
+  "recall_cobertura": {
+    "valid": {
+      "gt": 12,
+      "cubiertas": 11,
+      "recall": 0.9167
+    },
+    "test": {
+      "gt": 3,
+      "cubiertas": 3,
+      "recall": 1.0
+    }
+  },
+  "contexto_detecciones": {
+    "valid": {
+      "imagenes": 60,
+      "detecciones_person": 85
+    },
+    "test": {
+      "imagenes": 20,
+      "detecciones_person": 36
+    }
+  },
+  "latencia_mediana_ms": {
+    "persona_320": 7.4,
+    "epp_640": 28.2
+  },
+  "rss_mb": {
+    "kernel_base": 1081.9,
+    "con_3_sesiones": 1104.5,
+    "delta": 22.6
+  },
+  "criterios": {
+    "recall_valid>=0.75": true,
+    "recall_test>=2/3": true,
+    "paridad_h14": true,
+    "latencia_person<=150ms": true,
+    "delta_rss<=250MB": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "imagenes": 80,
+  "imagenes_con_personas": 71,
+  "personas": 121,
+  "cumplidas": 4,
+  "incumplidas": 117,
+  "epp_no_asignadas": 19,
+  "faltantes": {
+    "Hardhat": 52,
+    "Safety Vest": 77,
+    "Gloves": 105
+  },
+  "umbrales": {
+    "Gloves": 0.2,
+    "Goggles": 0.2,
+    "Hardhat": 0.35,
+    "Safety Vest": 0.25
+  }
+}
