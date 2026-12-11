@@ -13,7 +13,7 @@ cache: false
 device: "0"
 workers: 4
 project: C:\Users\marad\AppData\Local\Temp\vigia_yolo
-name: train_v1
+name: train_v1-2
 exist_ok: false
 pretrained: true
 cls_remap: true
@@ -113,4 +113,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: ultralytics-tracker.yaml
-save_dir: C:\Users\marad\AppData\Local\Temp\vigia_yolo\train_v1
+save_dir: C:\Users\marad\AppData\Local\Temp\vigia_yolo\train_v1-2
