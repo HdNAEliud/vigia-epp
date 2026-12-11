@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+BASE_DIR = RAIZ  # Alias para compatibilidad con F3
 
 MODELO_CNN = RAIZ / "models" / "cnn_final.keras"
 CONFIG_CNN = RAIZ / "models" / "config_despliegue.json"
