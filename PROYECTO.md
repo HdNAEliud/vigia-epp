@@ -69,7 +69,7 @@ U1A3.22ISC006.pdf, U2A3.22ISC006.pdf, U3A3.22ISC006.pdf.
 | F2-2.4 | Logica de asociacion EPP-persona con pruebas | CERRADA 2026-12-12 (1d8f4d1) |
 | F3-3.1|Endpoint /predict/frame, postproceso ONNX puro, paridad 121/121 vs 2.4c|CERRADA 2026-12-12 (34e5d5d)|
 | F3-3.2|Endpoint /predict/scene con cnn_scene.onnx (D2), paridad TF-ONNX 9.83e-07|CERRADA 2026-12-12 (306e5dc)|
-| F3-3.3|Tracker IoU + deque + histeresis k-de-n (D3), medicion 14 a 1 alertas|CERRADA 2026-12-12 (HASH-A)|
+| F3-3.3|Tracker IoU + deque + histeresis k-de-n (D3), medicion 14 a 1 alertas|CERRADA 2026-12-12 (91d62b6)|
 | F3|Tracker IoU, deque + histeresis k-de-n, SQLite, RSS en Render, redeploy|EN CURSO (siguiente: F3-3.3)|
 | F4 | Frontend web (foto, video en vivo, historico) | PENDIENTE |
 | F5 | Pruebas con datos y video reales + metricas | PENDIENTE |
@@ -506,7 +506,7 @@ Latencia CPU lote=1: 92.8 ms; extremo a extremo 97.1 ms.
   el script de prueba) corregido con reemplazo total de archivos. Observaciones
   PPE-12 (H17 heredada tambien por la CNN) y PPE-110 (divergencia escena-persona,
   limitacion U3 9.1.1) registradas para el reporte. Commit 306e5dc pushed.
-- 2026-12-12 | Qwen + Takis | F3-3.3 CERRADA (HASH-A): api/logic/tracker.py (IoU
+- 2026-12-12 | Qwen + Takis | F3-3.3 CERRADA (91d62b6): api/logic/tracker.py (IoU
   voraz >=0.3, deque maxlen=5, k=3, max_age=5, alerta por flanco de subida) y
   test_f3_tracker.py C1-C6 PASS. Medicion D3: 14 alertas crudas a 1 con histeresis
   (92.9%). Incidente de expectativa C3 (cuadro 12 vs 11) documentado con traza de

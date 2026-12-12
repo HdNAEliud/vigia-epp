@@ -16,6 +16,7 @@ from api.config import BASE_DIR, DIR_WEB, VERSION_API
 from api.inference.onnx_runner import decode_base64_to_bgr
 from api.inference.pipeline import analyze_image
 from api.inference.scene_classifier import predict_scene
+from api.config import BASE_DIR, BUILD_TAG, DIR_WEB, VERSION_API
 
 app = FastAPI(
     title="VigIA EPP API",
@@ -39,8 +40,23 @@ class SceneRequest(BaseModel):
 
 @app.get("/health")
 def health() -> dict:
-    """Vigencia del servicio para monitoreo y para despertar el Space."""
-    return {"estado": "ok", "servicio": "vigia-epp-api", "version": VERSION_API}
+    """Vigencia del servicio, tag de build y RSS del contenedor (H15)."""
+    rss_mb = None
+    try:
+        with open("/proc/self/status", encoding="utf-8") as fh:
+            for line in fh:
+                if line.startswith("VmRSS:"):
+                    rss_mb = round(int(line.split()[1]) / 1024.0, 1)  # kB -> MiB
+                    break
+    except OSError:
+        rss_mb = None  # Windows local: no existe /proc
+    return {
+        "estado": "ok",
+        "servicio": "vigia-epp-api",
+        "version": VERSION_API,
+        "build": BUILD_TAG,
+        "rss_mb": rss_mb,
+    }
 
 
 @app.post("/predict/frame")
