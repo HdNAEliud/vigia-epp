@@ -19,4 +19,4 @@ PUERTO = int(os.environ.get("PORT", "7860"))
 VERSION_API = "0.1.0"
 
 # Tag de despliegue: se sube en cada push de cierre para detectar builds estancados.
-BUILD_TAG = "f3-obs-1"
+BUILD_TAG = "f3-perf-1"

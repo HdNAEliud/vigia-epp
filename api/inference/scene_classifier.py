@@ -30,6 +30,9 @@ def _load_session(model_path: Path) -> ort.InferenceSession:
                 opts = ort.SessionOptions()
                 opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
                 opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+                opts.intra_op_num_threads = 1
+                opts.inter_op_num_threads = 1
+                opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
                 _SESSION = ort.InferenceSession(
                     str(model_path), sess_options=opts, providers=["CPUExecutionProvider"])
     return _SESSION

@@ -19,6 +19,7 @@ import numpy as np
 import onnxruntime as ort
 
 PAD_VALUE = 114  # gris de letterbox de ultralytics
+cv2.setNumThreads(1)  # pool de OpenCV a un hilo bajo cuota CFS (H22)
 
 
 def decode_bytes_to_bgr(data: bytes) -> np.ndarray:
@@ -170,6 +171,11 @@ class OnnxDetector:
         opts = ort.SessionOptions()
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+        # Cuota CFS de 0.1 CPU en Render free: un hilo evita throttling por
+        # sobre-suscripcion de pools (H22). No altera el grafo ni los umbrales.
+        opts.intra_op_num_threads = 1
+        opts.inter_op_num_threads = 1
+        opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
         self.session = ort.InferenceSession(
             str(model_path), sess_options=opts, providers=["CPUExecutionProvider"])
         self.input_name = self.session.get_inputs()[0].name
