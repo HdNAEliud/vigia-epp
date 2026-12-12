@@ -1,55 +1,236 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="auto">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VigIA EPP - Verificacion de EPP</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M8 20h16M10 20v-4a6 6 0 0 1 12 0v4' stroke='%23facc15' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>VigIA EPP - Verificacion de equipo de proteccion personal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2545'/%3E%3Cpath d='M6 22h20' stroke='%231d4ed8' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9 21v-4a7 7 0 0 1 14 0v4' fill='%23ea580c'/%3E%3Cpath d='M16 10v7' stroke='%23fff7ed' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Bootstrap de tema: evita el destello inicial. Se ejecuta antes del primer paint. */
+(function () {
+  try {
+    var p = JSON.parse(localStorage.getItem("vigia.prefs") || "{}");
+    var t = p.theme || "auto";
+    var dark = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.themeMode = t;
+    if (p.motion === false) document.documentElement.dataset.motion = "reduced";
+  } catch (e) { document.documentElement.dataset.theme = "light"; }
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<!-- D4 conserva Tailwind por CDN. La interfaz NO depende de el: styles.css resuelve
+     todo el layout y el tema, de modo que sin red (plan B) la app sigue siendo usable. -->
+<script src="https://cdn.tailwindcss.com" onerror="void 0"></script>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen">
-  <header class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
-    <div>
-      <h1 class="text-lg font-bold leading-tight">VigIA EPP</h1>
-      <p class="text-xs text-slate-300">Verificacion de equipo de proteccion personal</p>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="appbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" class="mk-bg"/>
+      <path d="M6 22h20" class="mk-brim" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M9 21v-4a7 7 0 0 1 14 0v4" class="mk-dome"/>
+      <path d="M16 10v7" class="mk-rib" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="brand-txt">
+      <h1>VigIA EPP</h1>
+      <p>Verificacion de equipo de proteccion personal</p>
     </div>
-    <div id="status" class="text-xs font-mono bg-slate-800 rounded px-2 py-1">cargando estado...</div>
-  </header>
+  </div>
 
-  <nav class="bg-white border-b border-slate-300 px-2 flex gap-1 text-sm">
-    <button data-tab="foto" class="tab tab-active px-3 py-2 font-semibold">Foto</button>
-    <button data-tab="video" class="tab px-3 py-2 text-slate-400" disabled>Video (F4-4.2)</button>
-    <button data-tab="hist" class="tab px-3 py-2 text-slate-400" disabled>Historico (F4-4.3)</button>
-  </nav>
+  <div class="appbar-tools">
+    <div id="statusPill" class="pill" role="status" aria-live="off">
+      <span id="statusDot" class="dot dot-wait"></span>
+      <span id="statusTxt">consultando estado...</span>
+    </div>
+    <button id="btnSound" class="icon-btn" type="button" aria-pressed="true" title="Sonido de alerta">
+      <span class="ico" aria-hidden="true">◉</span><span class="icon-lbl">Alerta sonora</span>
+    </button>
+    <button id="btnTheme" class="icon-btn" type="button" title="Tema: automatico, claro u oscuro">
+      <span class="ico" aria-hidden="true">◐</span><span class="icon-lbl" id="themeLbl">Auto</span>
+    </button>
+  </div>
+</header>
 
-  <main class="max-w-3xl mx-auto p-4">
-    <section id="panel-foto" class="space-y-4">
-      <div class="bg-white rounded-lg shadow p-4 space-y-3">
-        <label class="block text-sm font-semibold" for="file">Imagen de la obra (JPG/PNG)</label>
-        <input id="file" type="file" accept="image/jpeg,image/png" class="block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-slate-900 file:text-white file:px-3 file:py-2">
-        <div class="flex items-center gap-3">
-          <button id="analyze" class="btn-primary rounded px-4 py-2 font-semibold" disabled>Analizar EPP</button>
-          <span id="msg" class="text-sm text-slate-600"></span>
+<nav class="tabs" role="tablist" aria-label="Secciones del sistema">
+  <button id="tab-foto"  class="tab is-active" role="tab" aria-selected="true"  aria-controls="panel-foto"  data-tab="foto">Foto<span class="tab-sub">CU3</span></button>
+  <button id="tab-video" class="tab" role="tab" aria-selected="false" aria-controls="panel-video" data-tab="video">Video en vivo<span class="tab-sub">CU1</span></button>
+  <button id="tab-hist"  class="tab" role="tab" aria-selected="false" aria-controls="panel-hist"  data-tab="hist">Historico<span class="tab-sub">CU2</span></button>
+  <button id="tab-diag"  class="tab" role="tab" aria-selected="false" aria-controls="panel-diag"  data-tab="diag">Diagnostico<span class="tab-sub">V1-V7</span></button>
+  <span class="tab-ink" aria-hidden="true"></span>
+</nav>
+
+<div class="shell">
+  <aside class="rail" aria-label="Ajustes de visualizacion y captura">
+    <div class="rail-head">Ajustes <span class="rail-hint">en vivo</span></div>
+    <div class="rail-body">
+      <label class="ctl"><span>Grosor de caja <b id="ctlStrokeVal">3</b></span>
+        <input id="ctlStroke" type="range" min="1" max="8" step="1" value="3"></label>
+      <label class="ctl"><span>Etiqueta <b id="ctlLabelVal">14</b> px</span>
+        <input id="ctlLabel" type="range" min="10" max="26" step="1" value="14"></label>
+      <label class="ctl"><span>Opacidad <b id="ctlOpacityVal">100</b>%</span>
+        <input id="ctlOpacity" type="range" min="20" max="100" step="5" value="100"></label>
+      <label class="ctl"><span>Zoom <b id="ctlZoomVal">100</b>%</span>
+        <input id="ctlZoom" type="range" min="50" max="220" step="10" value="100"></label>
+      <label class="ctl"><span>Muestreo video <b id="ctlIntervalVal">1.2</b> s</span>
+        <input id="ctlInterval" type="range" min="500" max="3000" step="100" value="1200"></label>
+      <label class="ctl ctl-check"><input id="ctlLabels" type="checkbox" checked><span>Etiquetas</span></label>
+      <label class="ctl ctl-check"><input id="ctlHalo" type="checkbox" checked><span>Halo de contraste</span></label>
+      <label class="ctl ctl-check"><input id="ctlGrid" type="checkbox"><span>Guias de encuadre</span></label>
+      <label class="ctl ctl-check"><input id="ctlMirror" type="checkbox" checked><span>Espejo de camara</span></label>
+      <label class="ctl ctl-check"><input id="ctlMotion" type="checkbox"><span>Reducir movimiento</span></label>
+      <div class="ctl-actions">
+        <button id="btnResetView" class="btn btn-ghost" type="button">Restablecer</button>
+        <button id="btnExportPng" class="btn btn-ghost" type="button">PNG</button>
+        <button id="btnExportJson" class="btn btn-ghost" type="button">JSON</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- FOTO -->
+    <section id="panel-foto" class="panel is-active" role="tabpanel" aria-labelledby="tab-foto">
+      <div class="grid-2">
+        <div class="card rise">
+          <div class="card-head"><h2>Verificacion en acceso</h2><span class="chip chip-info">stateless</span></div>
+          <div id="drop" class="drop" tabindex="0" role="button" aria-label="Zona para arrastrar, pegar o elegir una imagen">
+            <svg viewBox="0 0 48 48" class="drop-ico" aria-hidden="true"><path d="M24 32V14m0 0-7 7m7-7 7 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" fill="none" stroke-width="3" stroke-linecap="round"/></svg>
+            <p class="drop-t">Arrastra una fotografia, pegala con Ctrl+V o elige un archivo</p>
+            <p class="drop-s">JPG o PNG. Se procesa a lado mayor ≤ 1280 px, JPEG q=0.9.</p>
+            <input id="file" type="file" accept="image/jpeg,image/png" class="file">
+          </div>
+          <div class="row">
+            <button id="btnAnalyze" class="btn btn-primary" type="button" disabled>Analizar EPP</button>
+            <span id="msg" class="msg" role="status"></span>
+          </div>
+          <div id="photoMeta" class="meta-line"></div>
+        </div>
+
+        <div class="card rise">
+          <div class="card-head">
+            <h2>Resultado por persona</h2>
+            <div class="legend">
+              <span><i class="sw sw-ok"></i>Cumple</span>
+              <span><i class="sw sw-fail"></i>No cumple</span>
+            </div>
+          </div>
+          <div class="canvas-scroll"><div id="viewWrap" class="canvas-wrap"><canvas id="view" aria-label="Fotografia con el veredicto por persona"></canvas></div></div>
+          <div id="results" class="results" aria-live="polite"></div>
+          <div id="sceneBox" class="scene" hidden>
+            <p>Sin personas detectadas. El veredicto por persona requiere al menos un trabajador en cuadro.</p>
+            <button id="btnScene" class="btn btn-info" type="button">Respaldo de escena (CNN U3)</button>
+            <div id="sceneOut" class="scene-out"></div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="bg-white rounded-lg shadow p-4">
-        <div class="flex items-center gap-4 mb-2 text-sm">
-          <span class="flex items-center gap-1"><span class="legend legend-ok"></span> Cumple</span>
-          <span class="flex items-center gap-1"><span class="legend legend-fail"></span> No cumple</span>
+    <!-- VIDEO -->
+    <section id="panel-video" class="panel" role="tabpanel" aria-labelledby="tab-video" hidden>
+      <div class="grid-2">
+        <div class="card rise">
+          <div class="card-head"><h2>Monitoreo en tiempo real</h2><span id="vSource" class="chip chip-muted">fuente: sin iniciar</span></div>
+          <div class="row wrap">
+            <select id="camSelect" class="input" aria-label="Camara"></select>
+            <button id="btnCamStart" class="btn btn-primary" type="button">Iniciar camara</button>
+            <button id="btnCamStop" class="btn btn-danger" type="button" disabled>Detener</button>
+          </div>
+          <div class="row wrap">
+            <label class="btn btn-ghost file-btn">Usar video<input id="videoFile" type="file" accept="video/*" class="file"></label>
+            <button id="btnUseImage" class="btn btn-ghost" type="button">Usar foto cargada</button>
+            <button id="btnClearAlerts" class="btn btn-ghost" type="button">Limpiar alertas</button>
+          </div>
+          <div class="canvas-scroll"><div class="canvas-wrap"><canvas id="vview" aria-label="Video con veredicto y alertas"></canvas></div></div>
+          <video id="cam" playsinline muted class="hidden-media"></video>
+          <div class="stats">
+            <div><b id="vStatFrames">0</b><span>cuadros</span></div>
+            <div><b id="vStatLat">—</b><span>ms ultimo</span></div>
+            <div><b id="vStatAlerts">0</b><span>alertas</span></div>
+            <div class="wide"><b id="vStatSes">—</b><span>session_id</span></div>
+          </div>
         </div>
-        <canvas id="view" class="w-full h-auto rounded border border-slate-300 bg-slate-50"></canvas>
+        <div class="card rise">
+          <div class="card-head"><h2>Alertas confirmadas</h2><span class="chip chip-warn">3 de 5 cuadros</span></div>
+          <p class="note">La alerta se emite por flanco de subida: una infraccion debe sostenerse en la ventana temporal para no disparar por parpadeo de un cuadro.</p>
+          <div id="alertFeed" class="feed" aria-live="polite"><p class="empty">Sin alertas. Inicia una fuente para comenzar el monitoreo.</p></div>
+        </div>
       </div>
+    </section>
 
-      <div id="results" class="space-y-2"></div>
+    <!-- HISTORICO -->
+    <section id="panel-hist" class="panel" role="tabpanel" aria-labelledby="tab-hist" hidden>
+      <div class="card rise">
+        <div class="card-head"><h2>Historico de incidencias</h2><span id="histCount" class="chip chip-info">0</span></div>
+        <div class="filters">
+          <input id="histSearch" class="input" type="search" placeholder="Buscar por elemento, sesion o pista" aria-label="Buscar incidencias">
+          <select id="histSession" class="input" aria-label="Filtrar por sesion"><option value="">Todas las sesiones</option></select>
+          <select id="histElement" class="input" aria-label="Filtrar por elemento faltante"><option value="">Todos los elementos</option></select>
+          <select id="histSort" class="input" aria-label="Ordenar">
+            <option value="id_desc">Mas recientes primero</option>
+            <option value="id_asc">Mas antiguas primero</option>
+            <option value="missing">Elemento faltante</option>
+            <option value="session">Sesion</option>
+          </select>
+          <button id="btnHistRefresh" class="btn btn-primary" type="button">Actualizar</button>
+          <label class="ctl ctl-check inline"><input id="histAuto" type="checkbox"><span>Auto 10 s</span></label>
+        </div>
+        <div class="row wrap">
+          <button id="btnHistExport" class="btn btn-ghost" type="button">Exportar CSV</button>
+          <button id="btnHistHide" class="btn btn-ghost" type="button" disabled>Ocultar seleccion</button>
+          <span class="note">Ocultar es solo de esta vista; el registro del servidor no se borra.</span>
+        </div>
+        <div id="histLoading" class="skeleton" hidden><i></i><i></i><i></i></div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr>
+              <th class="col-check"><input id="histSelectAll" type="checkbox" aria-label="Seleccionar todo"></th>
+              <th>ID</th><th>Fecha</th><th>Sesion</th><th>Pista</th><th>Cuadro</th><th>Falta</th><th></th>
+            </tr></thead>
+            <tbody id="histBody"></tbody>
+          </table>
+        </div>
+        <p id="histEmpty" class="empty" hidden>No hay incidencias que coincidan con el filtro.</p>
+      </div>
+    </section>
+
+    <!-- DIAGNOSTICO -->
+    <section id="panel-diag" class="panel" role="tabpanel" aria-labelledby="tab-diag" hidden>
+      <div class="card rise">
+        <div class="card-head"><h2>Autodiagnostico de criterios</h2><span id="diagWidth" class="chip chip-muted"></span></div>
+        <p class="note">Ejecuta los criterios preregistrados dentro de la pagina y exporta la evidencia. No requiere pegar codigo en la consola.</p>
+        <div class="row wrap">
+          <button id="btnDiagRun" class="btn btn-primary" type="button">Verificar V1, V5, V7 y contraste</button>
+          <button id="btnDiagV6" class="btn btn-info" type="button">Bateria V6 (stateless + control)</button>
+          <button id="btnDiagExport" class="btn btn-ghost" type="button">Exportar evidencia</button>
+        </div>
+        <p id="diagNote" class="note"></p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead><tr><th>Criterio</th><th>Esperado</th><th>Observado</th><th>Estado</th></tr></thead>
+            <tbody id="diagOut"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
+</div>
 
-  <footer class="max-w-3xl mx-auto p-4 text-xs text-slate-500">
-    Sistema de apoyo al personal de seguridad, no lo reemplaza. Sin identificacion biometrica.
-  </footer>
+<footer class="foot">
+  Sistema de apoyo al personal de seguridad, no lo reemplaza. Sin identificacion biometrica.
+  <span class="foot-sep">·</span> Modelo de dos etapas con memoria temporal explicita.
+</footer>
 
-  <script src="app.js"></script>
+<div id="drawerScrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head"><h3 id="drawerTitle">Incidencia</h3><button id="btnDrawerClose" class="icon-btn" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="drawer-scroll"><img id="drawerImg" alt="Evidencia de la incidencia"><div id="drawerBody"></div></div>
+</aside>
+
+<div id="toast" class="toast" role="status" hidden><span id="toastMsg"></span><button id="btnUndo" class="btn btn-undo" type="button" hidden>Deshacer</button></div>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+<script src="app.js"></script>
 </body>
 </html>
