@@ -1,8 +1,8 @@
 """Punto de entrada de la API de VigIA EPP.
 
 F1: esqueleto con /health y montaje del frontend estatico.
-F3-3.1: endpoint /predict/frame con postproceso ONNX puro (D5), dos etapas
-(D11), asociacion geometrica (2.4b) y preprocesamiento cv2 (D13), umbrales D12.
+F3-3.1: /predict/frame (dos etapas ONNX + asociacion geometrica, D5/D11/D12/D13).
+F3-3.2: /predict/scene (cnn_scene.onnx como clasificador de respaldo, D2).
 """
 from __future__ import annotations
 
@@ -12,9 +12,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from api.config import DIR_WEB, VERSION_API
+from api.config import BASE_DIR, DIR_WEB, VERSION_API
 from api.inference.onnx_runner import decode_base64_to_bgr
 from api.inference.pipeline import analyze_image
+from api.inference.scene_classifier import predict_scene
 
 app = FastAPI(
     title="VigIA EPP API",
@@ -28,6 +29,12 @@ class FrameRequest(BaseModel):
 
     image: str = Field(..., description="JPEG/PNG en base64")
     frame_id: int | None = None
+
+
+class SceneRequest(BaseModel):
+    """Solicitud de /predict/scene: imagen en base64 (con o sin prefijo data:)."""
+
+    image: str = Field(..., description="JPEG/PNG en base64")
 
 
 @app.get("/health")
@@ -64,6 +71,25 @@ def predict_frame(req: FrameRequest) -> dict[str, Any]:
             "width": im.shape[1],
             "height": im.shape[0],
             "n_persons": len(result.verdicts),
+        },
+    }
+
+
+@app.post("/predict/scene")
+def predict_scene_endpoint(req: SceneRequest) -> dict[str, Any]:
+    """Clasifica la escena completa (respaldo D2 cuando no hay personas)."""
+    try:
+        im = decode_base64_to_bgr(req.image)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"imagen base64 invalida: {exc}") from exc
+
+    probs = predict_scene(im, BASE_DIR / "models" / "cnn_scene.onnx")
+    return {
+        "probabilities": probs,
+        "metadata": {
+            "width": im.shape[1],
+            "height": im.shape[0],
+            "model": "cnn_scene.onnx (MobileNetV2 U3, D2)",
         },
     }
 
