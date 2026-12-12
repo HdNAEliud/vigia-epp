@@ -1,0 +1,36 @@
+{
+  "run": "f4-41-v6-1797102482713",
+  "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "h0": {
+    "estado": "ok",
+    "servicio": "vigia-epp-api",
+    "version": "0.1.0",
+    "build": "f3-ses-1",
+    "rss_mb": 191.5,
+    "active_sessions": 1,
+    "incidents_total": 1
+  },
+  "h1": {
+    "estado": "ok",
+    "servicio": "vigia-epp-api",
+    "version": "0.1.0",
+    "build": "f3-ses-1",
+    "rss_mb": 195.7,
+    "active_sessions": 1,
+    "incidents_total": 1
+  },
+  "h2": {
+    "estado": "ok",
+    "servicio": "vigia-epp-api",
+    "version": "0.1.0",
+    "build": "f3-ses-1",
+    "rss_mb": 196.6,
+    "active_sessions": 2,
+    "incidents_total": 2
+  },
+  "alerts_por_cuadro": [
+    0,
+    0,
+    1
+  ]
+}

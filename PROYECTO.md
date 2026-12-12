@@ -71,10 +71,10 @@ data/ (ignorada por Git). Conteos verificados el 2026-12-09.
 | F3-3.4|Pin de hilos ORT/OpenCV a 1 bajo cuota CFS; RSS de contenedor|CERRADA 2026-12-12 (8cc026e)|
 | F3-3.5|Sesiones con tracker + SQLite de incidencias (D6, RF4)|CERRADA 2026-12-12 (e8cc2ea)|
 | F3|Integracion API completa: frame, scene, tracker, histeresis, SQLite, redeploy|CERRADA 2026-12-12 (672f040, evidencia remota build f3-ses-1)|
-| F4-4.1|Vista foto (CU3): index.html + app.js + styles.css, stateless|EN CURSO (especificado y redactado en sesion anterior; NO aplicado ni verificado)|
-| F4-4.2|Video en vivo (CU1): getUserMedia + canvas ~1 fps con session_id y alertas por flanco|PENDIENTE|
-| F4-4.3|Historico (CU2): tabla consumiendo /incidencias con miniatura de evidencia|PENDIENTE|
-| F4-4.4|Polish: favicon definitivo, responsivo verificado, plan B sin red|PENDIENTE|
+| F4-4.1 | Vista foto (CU3): trío web f4b-1, stateless | EN CURSO (frontend live; V1, V5@400px, V6, V7, T1, T2 e integridad PASS con evidencia exportada; pendientes re-smoke V2/V3/V4 sobre f4b-1 y V5 a 375 px exactos) |
+| F4-4.2 | Video en vivo (CU1): getUserMedia + archivo de video + foto fija, session_id por corrida, alertas por flanco | IMPLEMENTADA (criterios W1-W6 preregistrados, sin verificar) |
+| F4-4.3 | Historico (CU2): tabla /incidencias, filtros, drawer con evidencia, CSV, ocultar+deshacer | IMPLEMENTADA (criterios X1-X6 preregistrados, sin verificar) |
+| F4-4.4 | Polish: favicon inline, responsivo, plan B sin red | EN CURSO (favicon data-URI, responsivo verificado a 400 px, caché localStorage de /health y último veredicto; Y1 pendiente) |
 | F4|Frontend web (foto, video en vivo, historico)|EN CURSO|
 | F5|Pruebas con datos y video reales + metricas|PENDIENTE|
 | F6|Reporte U4 + material + ensayo de demo|PENDIENTE|
@@ -147,6 +147,31 @@ alrededor de conf_persona=0.25) en ambas direcciones, causando 13 discrepancias
 de conteo. Con cv2, 5/5 casos reproducen el CSV exacto sin mover ningun umbral
 congelado en D12. opencv-python-headless==5.1.0.95 pineado en requirements.txt
 (el 5.1.0 de tres componentes no existe en PyPI; corregido en H20).
+D14 — Sistema visual del frontend (firmada 2026-12-12): azul institucional como color
+primario y naranja de alta visibilidad como acento, con modo oscuro de tres estados
+(auto/claro/oscuro) persistido en localStorage. El veredicto NO cambia: verde #16a34a y
+rojo #dc2626 (contrato V2/V3, RNF5). El lienzo es independiente del tema porque las cajas
+se dibujan sobre la fotografia. Contrastes medidos en la app: tema claro texto 17.85:1,
+veredicto 3.30 (verde) y 4.83 (rojo); tema oscuro texto 14.40:1, veredicto 5.15 y 3.51.
+Objetivos tactiles minimos 44 px.
+
+D15 — Traduccion de etiquetas solo en presentacion (firmada 2026-12-12): Gloves->Guantes,
+Goggles->Lentes de seguridad, Hardhat->Casco, People->Persona, Safety Vest->Chaleco
+reflejante. El contrato de la API, los CSV de paridad, los umbrales D12 y las tablas del
+reporte conservan la ontologia canonica del dataset. El nombre canonico queda accesible
+en el atributo title y en el JSON crudo del drawer, para trazabilidad ante preguntas.
+
+D16 — Contrato de version de frontend (firmada 2026-12-12): marcador f4b-1 declarado en
+index.html (meta vigia-build), app.js (VERSION) y styles.css (cabecera), enlaces con
+?v=f4b-1, vigia de arranque que hace visible el fallo si app.js no cargo, y criterio
+"Integridad de archivos" en el autodiagnostico. Resuelve H26 sin depender de inspeccion
+manual de consola.
+
+D17 — Se retira Tailwind por CDN (amenda D4 en ese punto, firmada 2026-12-12): styles.css
+resuelve layout y tema de forma autosuficiente. Motivos: elimina el warning de produccion
+del Play CDN (consola limpia para V1), quita una dependencia de red de ~400 KB y habilita
+el plan B sin red de 4.4. El nucleo de D4 se conserva: un solo contenedor FastAPI+Uvicorn,
+mismo origen sin CORS, HTML+JS vanilla, camara con getUserMedia+canvas.
 
 5. Hallazgos documentados (material del reporte U4)
 H1 — El SavedModel de U3 incluyo el bloque de aumento de datos (aumento_datos:
@@ -286,6 +311,30 @@ prueba fallaba/pasaba por estado residual, no por logica. Corregido con run_id
 UUID por corrida; el caso de frontera (3 violaciones alternadas en ventana de 5)
 documenta ademas que k-de-n cuenta violaciones en ventana, no consecutivas,
 significado literal de "3 de 5 cuadros" (D3).
+H24 — BUILD_TAG es constante en api/config.py: un commit que solo toca web/ no lo cambia,
+de modo que /health no distingue el deploy de frontend. Evidencia: build f3-ses-1 antes
+(672f040) y despues (487a518) del push, mientras /app.js paso de inexistente en F1 a 200
+con contenido de F4-4.1. Mitigacion adoptada (D16): marcador de version propio del
+frontend mas criterio de integridad index/app/css, en lugar de subir el tag del backend.
+El tag f3-ses-1 sigue siendo correcto porque el backend no cambio.
+
+H25 — Comparar SHA256 crudo del archivo servido contra el working tree de Windows produce
+un falso positivo de "deploy distinto". Evidencia: git ls-files --eol web/ devuelve
+i/lf w/crlf en los tres archivos y core.autocrlf=true; los deltas de bytes contra el blob
+en 487a518 son app.js 6187-6032=155, index.html 2903-2849=54, styles.css 1210-1186=24,
+iguales al numero de saltos de linea de cada archivo. Causa: CRLF en el working tree
+contra LF en el blob y en el contenedor Linux. Regla: verificar identidad por marcador de
+contenido o normalizando EOL, nunca por hash crudo entre plataformas.
+
+H26 — Reemplazo parcial de archivos: el deploy sirvio index.html nuevo con app.js y
+styles.css viejos. Sintoma: TypeError "Cannot read properties of null (reading
+addEventListener)" en app.js:155, porque el boton paso de id=analyze a id=btnAnalyze, y
+pagina sin estilos. El fallo era silencioso para el operador (pagina en negro sin
+explicacion). Correccion estructural (D16): ?v= en los enlaces, vigia de arranque con
+mensaje visible, y criterio de integridad. Leccion: un frontend multi-archivo necesita un
+contrato de version entre archivos y un modo de fallo visible, no solo disciplina de
+pegado. Nota: el criterio V5 de objetivos tactiles detecto ademas 40 px en la primera
+medicion (FAIL real, corregido a 44 px), evidencia de que la preregistracion no era vacua.
 
 6. Inventario de artefactos
 6.1 En el repo (Git)
@@ -315,8 +364,16 @@ Modelos y contratos: models/config_despliegue.json, models/cnn_scene.onnx
 (8,944,633 B, verificado), models/yolo_epp.onnx (12,750,257 B, verificado H14),
 models/yolo_config.json (contrato de produccion, aceptado=True, umbrales D12),
 models/yolo_person.onnx (12,698,162 B), models/person_config.json.
-Frontend (estado actual): web/index.html (placeholder de F1; el codigo de F4-4.1
-esta redactado en sesion anterior pero NO aplicado: ver seccion 10 F4-4.1).
+Frontend (f4b-1, en Git): web/index.html (marcado semantico, bootstrap de tema embebido
+pre-paint, favicon inline data-URI, vigia de arranque), web/app.js (CU3 foto stateless con
+imagen canonica <=1280 px JPEG q=0.9 compartida entre POST y overlay; CU1 video con
+getUserMedia, archivo de video y foto fija, session_id unico por corrida, alertas por
+flanco, latencia por cuadro; CU2 historico con busqueda, filtros, orden, seleccion
+multiple, CSV, drawer con evidencia y ocultar+deshacer local; respaldo de escena D2 via
+/predict/scene; autodiagnostico V1/V5/V6/V7/T1/T2 e integridad con exportacion JSON;
+preferencias persistidas; sonido de alerta con mute visible), web/styles.css (sistema
+visual D14, dos temas, barras de desplazamiento propias, objetivos tactiles 44 px,
+movimiento reducido). Sin Tailwind CDN (D17).
 Notebooks: training/train_yolo.ipynb (con salidas), training/person_stage.ipynb
 (con salidas).
 Evidencias: resultados_u4/evidencia_alta_gcp_requerimiento_pago.png,
@@ -336,12 +393,17 @@ C:\Users\marad\AppData\Local\Temp\vigia_yolo (H2). La BD local de incidencias vi
 (efimera). Nota: "copiador de rutas (ignorar).md" aparece en la raiz sin seguimiento
 (ver pendientes).
 6.3 Por generar
-web/app.js, web/styles.css y favicon definitivo (F4-4.1 a F4-4.4; el codigo de 4.1
-esta redactado, pendiente aplicar/verificar); docs/arquitectura.md (F1-F6);
-notebooks/U4A3_proyecto.ipynb (paralelo); resultados_u4/* (evidencias restantes de
-F5); docs/U4A3.22ISC006.pdf (reporte final). Los endpoints /predict/frame,
-/predict/scene, /incidencias, el tracker por IoU, la histeresis k-de-n y el SQLite
-de incidencias (F3) ya estan generados, verificados en local y en la nube.
+La identidad de un deploy de frontend se verifica por marcador de version y criterio de
+integridad index/app/css, no por SHA256 crudo contra el working tree de Windows (H25) ni
+por el BUILD_TAG del backend (H24). Al cambiar el frontend, subir el marcador ?v= en los
+tres archivos en el mismo commit (H26).
+La verificacion funcional se ejecuta in-page en la pestana Diagnostico y se exporta como
+JSON. Sustituye a los snippets de consola, que fallaron tres veces en esta sesion: ruta de
+archivo inexistente, copy() fuera del ambito de una continuacion async (Command Line API
+solo existe en evaluacion sincrona de nivel superior), y ASI con un [ inicial que se
+interpreto como indice de la expresion anterior.
+Todo control accionable mide al menos 44 px de alto (V5). El criterio se preregistra antes
+de medir y, si falla, se corrige el codigo, no el umbral.
 6.4 Nota de unidades
 Los logs de ultralytics/TF reportan MiB etiquetados como MB; el inventario usa bytes
 (cnn_scene 8,944,633 B = 8.53 MiB; yolo_epp 12,750,257 B = 12.16 MiB;
@@ -463,6 +525,17 @@ existir en PyPI (H20).
 Verificar el inventario de artefactos que el codigo lee en runtime contra el
 Dockerfile antes de dar por bueno un deploy (H21): COPY selectivo de F1 dejo
 modelos fuera de la imagen.
+La identidad de un deploy de frontend se verifica por marcador de version y criterio de
+integridad index/app/css, no por SHA256 crudo contra el working tree de Windows (H25) ni
+por el BUILD_TAG del backend (H24). Al cambiar el frontend, subir el marcador ?v= en los
+tres archivos en el mismo commit (H26).
+La verificacion funcional se ejecuta in-page en la pestana Diagnostico y se exporta como
+JSON. Sustituye a los snippets de consola, que fallaron tres veces en esta sesion: ruta de
+archivo inexistente, copy() fuera del ambito de una continuacion async (Command Line API
+solo existe en evaluacion sincrona de nivel superior), y ASI con un [ inicial que se
+interpreto como indice de la expresion anterior.
+Todo control accionable mide al menos 44 px de alto (V5). El criterio se preregistra antes
+de medir y, si falla, se corrige el codigo, no el umbral.
 
 9. Pendientes abiertos
 [ ] Fecha y hora exactas de la entrega U4
@@ -650,3 +723,24 @@ nuevas de swap de deploy, pineado por version de distribucion e inventario runti
 PROMPT_INVOCACION_U4_F4.md emitido para sesion nueva. F3 queda cerrada con evidencia
 local y remota; el unico criterio de la rubrica U4 sin responder de forma funcional es
 el 5 (aplicacion web), frente de F4.
+2026-12-12 | Qwen + Takis | F4-4.1 aplicada y verificada parcialmente (487a518): trio web
+commiteado y live. V1 PASS (consola sin errores, pastilla build f3-ses-1), V2 PASS (PPE-104
+caja verde, present Gloves/Hardhat/Safety Vest), V3 PASS (PPE-110 caja roja, missing
+Hardhat), V4 PASS (frame 1.94 s primera llamada con carga, 1.26 s regimen), V7 PASS (sin
+404 de favicon). H24 y H25 documentados con evidencia. POST de evidencia por PowerShell
+fallo por nombre de archivo: el dataset usa nombres Roboflow con hash, no PPE-104.jpg.
+2026-12-12 | Qwen + Takis | V6 redisenado para no pasar vacuamente: la lectura de /health
+posterior a los analisis coincidia con un contenedor reiniciado (RSS ~85 MB, BD efimera
+D6), por lo que el invariante se reformulo sobre deltas con testigo de RSS y control
+positivo con session_id unico. Tres corridas independientes: RSS 191.5->195.7->196.6,
+84.6->214.8->215.8 y 79.8->209.2->210.4; las tres con alerts [0,0,1] y +1 incidencia/+1
+sesion. Delta RSS 129.4 MB reproduce los 130.5 MB de F3-3.4.
+2026-12-12 | Qwen + Takis | F4 ampliada a CU1, CU2 y autodiagnostico; D14 (tema naranja/azul
+con modo oscuro), D15 (etiquetas en español solo en presentacion), D17 (retiro de Tailwind
+CDN). Incidente H26: index.html nuevo servido con app.js viejo produjo TypeError en null y
+pagina sin estilos. Corregido con frontend autocontenido y despues refactorizado al trio
+con contrato de version f4b-1 (D16): ?v=, vigia de arranque y criterio de integridad.
+Evidencia exportada desde la app en viewport 400 px (Edge 159, UA Android Pixel 10):
+14 criterios PASS, integridad f4b-1/f4b-1/cargado, V5 tactiles 44 px (antes 40 FAIL),
+contraste oscuro texto 14.40:1 y veredicto 5.15/3.51. Pendientes de cierre: re-smoke
+V2/V3/V4 sobre f4b-1, V5 a 375 px exactos, W1-W6 de video, X1-X6 de historico, Y1 sin red.

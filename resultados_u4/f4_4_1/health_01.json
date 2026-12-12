@@ -1,0 +1,9 @@
+﻿{
+    "estado":  "ok",
+    "servicio":  "vigia-epp-api",
+    "version":  "0.1.0",
+    "build":  "f3-ses-1",
+    "rss_mb":  214.6,
+    "active_sessions":  0,
+    "incidents_total":  0
+}
