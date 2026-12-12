@@ -515,4 +515,4 @@ Latencia CPU lote=1: 92.8 ms; extremo a extremo 97.1 ms.
   PyPI (404) provocaba build fallido en Render y deploy estancado en F1 (openapi
   solo /health, POST 405 por StaticFiles). Evidencia PyPI: version valida 5.1.0.95
   con wheels abi3 manylinux x86_64. Corregido requirements.txt a ==5.1.0.95;
-  commit [HASH-B] pushed; verificacion remota de openapi y POST pendiente de pegado.
+  commit [350d9d0] pushed; verificacion remota de openapi y POST pendiente de pegado.
