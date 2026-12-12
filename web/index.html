@@ -1,16 +1,55 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VigIA EPP</title>
+  <title>VigIA EPP - Verificacion de EPP</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M8 20h16M10 20v-4a6 6 0 0 1 12 0v4' stroke='%23facc15' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <h1>VigIA EPP</h1>
-  <p>Frontend en construccion (F4). Servicio activo:</p>
-  <ul>
-    <li><a href="/health">/health</a></li>
-    <li><a href="/docs">/docs (Swagger)</a></li>
-  </ul>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+  <header class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <div>
+      <h1 class="text-lg font-bold leading-tight">VigIA EPP</h1>
+      <p class="text-xs text-slate-300">Verificacion de equipo de proteccion personal</p>
+    </div>
+    <div id="status" class="text-xs font-mono bg-slate-800 rounded px-2 py-1">cargando estado...</div>
+  </header>
+
+  <nav class="bg-white border-b border-slate-300 px-2 flex gap-1 text-sm">
+    <button data-tab="foto" class="tab tab-active px-3 py-2 font-semibold">Foto</button>
+    <button data-tab="video" class="tab px-3 py-2 text-slate-400" disabled>Video (F4-4.2)</button>
+    <button data-tab="hist" class="tab px-3 py-2 text-slate-400" disabled>Historico (F4-4.3)</button>
+  </nav>
+
+  <main class="max-w-3xl mx-auto p-4">
+    <section id="panel-foto" class="space-y-4">
+      <div class="bg-white rounded-lg shadow p-4 space-y-3">
+        <label class="block text-sm font-semibold" for="file">Imagen de la obra (JPG/PNG)</label>
+        <input id="file" type="file" accept="image/jpeg,image/png" class="block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-slate-900 file:text-white file:px-3 file:py-2">
+        <div class="flex items-center gap-3">
+          <button id="analyze" class="btn-primary rounded px-4 py-2 font-semibold" disabled>Analizar EPP</button>
+          <span id="msg" class="text-sm text-slate-600"></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow p-4">
+        <div class="flex items-center gap-4 mb-2 text-sm">
+          <span class="flex items-center gap-1"><span class="legend legend-ok"></span> Cumple</span>
+          <span class="flex items-center gap-1"><span class="legend legend-fail"></span> No cumple</span>
+        </div>
+        <canvas id="view" class="w-full h-auto rounded border border-slate-300 bg-slate-50"></canvas>
+      </div>
+
+      <div id="results" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-3xl mx-auto p-4 text-xs text-slate-500">
+    Sistema de apoyo al personal de seguridad, no lo reemplaza. Sin identificacion biometrica.
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

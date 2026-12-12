@@ -1,0 +1,25 @@
+/* VigIA EPP - estilos de refuerzo para RNF5 (legible a pleno sol, tablet/teléfono). */
+/* Tailwind cubre el layout; aqui solo contrastes y objetivos tactiles que Tailwind no fuerza. */
+
+.tab { background: transparent; border: 0; cursor: pointer; }
+.tab-active { color: #0f172a; border-bottom: 3px solid #0f172a; }
+.tab:disabled { cursor: not-allowed; }
+
+.btn-primary { background: #0f172a; color: #ffffff; min-height: 44px; }
+.btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+.btn-primary:not(:disabled):active { background: #1e293b; }
+
+/* Objetivos tactiles amplios para uso con prisa en obra. */
+input[type="file"] { min-height: 44px; }
+#file::file-selector-button { min-height: 36px; }
+
+/* Leyenda de alto contraste para el codigo de color. */
+.legend { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #0f172a; }
+.legend-ok { background: #16a34a; }
+.legend-fail { background: #dc2626; }
+
+/* El lienzo nunca desborda el contenedor en pantallas estrechas. */
+#view { max-width: 100%; image-rendering: auto; }
+
+/* Foco visible para navegacion por teclado. */
+:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
