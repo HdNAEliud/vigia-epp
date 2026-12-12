@@ -68,7 +68,8 @@ U1A3.22ISC006.pdf, U2A3.22ISC006.pdf, U3A3.22ISC006.pdf.
 | F2-2.3 | Notebook de entrenamiento YOLOv8n local | CERRADA 2026-12-10 (10287e3) |
 | F2-2.4 | Logica de asociacion EPP-persona con pruebas | CERRADA 2026-12-12 (1d8f4d1) |
 | F3-3.1|Endpoint /predict/frame, postproceso ONNX puro, paridad 121/121 vs 2.4c|CERRADA 2026-12-12 (34e5d5d)|
-| F3-3.2|Endpoint /predict/scene con cnn_scene.onnx (D2), paridad TF-ONNX 9.83e-07|CERRADA 2026-12-12 ([HASH])|
+| F3-3.2|Endpoint /predict/scene con cnn_scene.onnx (D2), paridad TF-ONNX 9.83e-07|CERRADA 2026-12-12 (306e5dc)|
+| F3-3.3|Tracker IoU + deque + histeresis k-de-n (D3), medicion 14 a 1 alertas|CERRADA 2026-12-12 (HASH-A)|
 | F3|Tracker IoU, deque + histeresis k-de-n, SQLite, RSS en Render, redeploy|EN CURSO (siguiente: F3-3.3)|
 | F4 | Frontend web (foto, video en vivo, historico) | PENDIENTE |
 | F5 | Pruebas con datos y video reales + metricas | PENDIENTE |
@@ -243,6 +244,15 @@ F1 ya aseguro el criterio 3 de la rubrica con el esqueleto en linea.
   entre 0.25 y 0.35) en direcciones opuestas. La referencia 2.4c se computo con
   ultralytics (cv2), por lo que el pipeline de produccion usa cv2 (D13) para
   reproducirla fielmente sin tocar los umbrales congelados D12.
+  H20 — El pin de produccion de OpenCV se escribio con cv2.__version__ (5.1.0, tres
+  componentes) en lugar de la version de distribucion de cuatro componentes.
+  opencv-python-headless==5.1.0 no existe en PyPI (404); la version valida es
+  5.1.0.95 con wheels cp37-abi3 manylinux x86_64 (compatibles cp313). Con el pin
+  invalido el build de Render fallo y el servicio conservo el deploy anterior
+  (esqueleto F1): openapi.json solo listaba /health y los POST a /predict/*
+  respondian 405 desde el montaje StaticFiles. Fallo silencioso desde fuera porque
+  /health sigue 200 (VERSION_API constante). Corregido a ==5.1.0.95; leccion:
+  pinear por version de distribucion (pip show), no por cv2.__version__.
 
 ## 6. Inventario de artefactos
 
@@ -264,6 +274,7 @@ F1 ya aseguro el criterio 3 de la rubrica con el esqueleto en linea.
   models/yolo_config.json (contrato de produccion, aceptado=True, umbrales D12),
   models/yolo_person.onnx (12,698,162 B), models/person_config.json.
 - Logica: api/logic/association.py (funciones puras stdlib, 12/12 auto-pruebas).
+  api/logic/tracker.py, test_f3_tracker.py
 - Notebooks: training/train_yolo.ipynb (con salidas), training/person_stage.ipynb
   (con salidas).
 - Evidencias: resultados_u4/evidencia_alta_gcp_requerimiento_pago.png,
@@ -335,6 +346,14 @@ Latencia CPU lote=1: 92.8 ms; extremo a extremo 97.1 ms.
   [0,1] (C2), latencia mediana ORT 2.0 ms (C3). Observaciones: PPE-12 reproduce la
   omision H17 en la CNN de escena (Safety Vest 0.0198); PPE-110 diverge escena vs
   persona (limitacion 9.1.1 de U3), justifica D1 primaria y D2 respaldo.
+  F3-3.3 (D3): secuencia sintetica de 40 cuadros con parpadeo y bloque sostenido:
+  alertas crudas 14, con histeresis k=3/n=5 una sola (reduccion 92.9%). Una pista
+  en 40 cuadros; confirmacion en cuadro 11 en secuencia mixta (el parpadeo del
+  cuadro 7 sigue en la ventana 7..11) y en cuadro 12 con ventana limpia (latencia
+  k=3); expiracion de pista tras 6 cuadros vacios (max_age=5); modulo solo stdlib.
+  Incidente de expectativa: C3 v1 preregistrada en cuadro 12 omitio el parpadeo 7
+  dentro de la ventana; corregida con derivacion explicita y control de ventana
+  limpia, sin tocar el codigo.
 
 ## 7. Rubrica U4 (40 pts, minimo 28) y fase que la responde
 
@@ -479,11 +498,21 @@ Latencia CPU lote=1: 92.8 ms; extremo a extremo 97.1 ms.
   en rutas con acentos, mitigado con imdecode) y H19 (diferencia PIL vs cv2 en
   letterbox, alineado en D13 con bateria A/B de 5 imagenes diagnosticadas que
   reproduce el CSV 5/5). Contrato HTTP verificado sobre PPE-104 con veredicto
-  exacto. Commit [HASH] pushed, /health 200 en local.
+  exacto. Commit 306e5dc pushed, /health 200 en local.
 - 2026-12-12 | Qwen + Takis | F3-3.2 CERRADA: api/inference/scene_classifier.py
   (NHWC [1,160,160,3], normalizacion dentro del grafo H1/H5), endpoint
   /predict/scene en api/main.py. C1 diff TF-ONNX 9.83e-07, C2 orden y rango PASS,
   C3 latencia mediana 2.0 ms. Incidente de pegado cruzado (parche de funcion sobre
   el script de prueba) corregido con reemplazo total de archivos. Observaciones
   PPE-12 (H17 heredada tambien por la CNN) y PPE-110 (divergencia escena-persona,
-  limitacion U3 9.1.1) registradas para el reporte. Commit [HASH] pushed.
+  limitacion U3 9.1.1) registradas para el reporte. Commit 306e5dc pushed.
+- 2026-12-12 | Qwen + Takis | F3-3.3 CERRADA (HASH-A): api/logic/tracker.py (IoU
+  voraz >=0.3, deque maxlen=5, k=3, max_age=5, alerta por flanco de subida) y
+  test_f3_tracker.py C1-C6 PASS. Medicion D3: 14 alertas crudas a 1 con histeresis
+  (92.9%). Incidente de expectativa C3 (cuadro 12 vs 11) documentado con traza de
+  ventanas y control limpio; codigo sin cambios.
+- 2026-12-12 | Qwen + Takis | H20: pin opencv-python-headless==5.1.0 inexistente en
+  PyPI (404) provocaba build fallido en Render y deploy estancado en F1 (openapi
+  solo /health, POST 405 por StaticFiles). Evidencia PyPI: version valida 5.1.0.95
+  con wheels abi3 manylinux x86_64. Corregido requirements.txt a ==5.1.0.95;
+  commit [HASH-B] pushed; verificacion remota de openapi y POST pendiente de pegado.
