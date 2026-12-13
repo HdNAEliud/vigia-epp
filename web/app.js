@@ -1,11 +1,11 @@
 "use strict";
-/* VigIA EPP - frontend vanilla (D4). Version f4b-1.
+/* VigIA EPP - frontend vanilla (D4). Version f4b-2.
    CU3 foto stateless, CU1 video en vivo, CU2 historico, diagnostico V1-V7.
    D14 tema naranja/azul con modo oscuro. D15 etiquetas en español solo en presentacion:
    el contrato de la API, los CSV de paridad y los umbrales D12 conservan la ontologia
    canonica. Ningun control de esta interfaz modifica umbrales del modelo. */
 (function(){
-var VERSION="f4b-1";
+var VERSION="f4b-2";
 var MAX=1280, Q=0.9, OK="#16a34a", FAIL="#dc2626";
 var CLASES=["Gloves","Goggles","Hardhat","People","Safety Vest"];
 var ES={Gloves:"Guantes",Goggles:"Lentes de seguridad",Hardhat:"Casco",People:"Persona","Safety Vest":"Chaleco reflejante"};
@@ -172,7 +172,7 @@ function stop(){S.video.run=false;cancelAnimationFrame(S.video.raf);S.video.raf=
   S.video.el=null;S.video.src=null;S.video.busy=false;
   $("btnStart").disabled=false;$("btnStop").disabled=true;$("vSource").textContent="fuente: detenida";
   $("emptyVideo").classList.remove("hidden");}
-function begin(el,label){stop();S.video.el=el;S.video.src=label;S.video.run=true;S.video.ses=sid("cam");
+function begin(el,label,noStop){if(!noStop)stop();S.video.el=el;S.video.src=label;S.video.run=true;S.video.ses=sid("cam");
   S.video.frames=0;S.video.alerts=0;S.video.last=null;
   $("stSes").textContent=S.video.ses;$("stFrames").textContent="0";$("stAlerts").textContent="0";$("stMs").textContent="—";
   $("btnStart").disabled=true;$("btnStop").disabled=false;$("vSource").textContent="fuente: "+label;
@@ -210,9 +210,9 @@ function pushAlert(a){S.video.alerts++;$("stAlerts").textContent=S.video.alerts;
 function startCam(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast("Este navegador no expone getUserMedia. Usa un video o la foto cargada.");return}
   var id=$("camSel").value;
   navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id}}:{facingMode:"environment"},audio:false})
-  .then(function(st){var v=$("cam");v.srcObject=st;S.video.stream=st;return v.play()})
-  .then(function(){begin($("cam"),"camara");cams()})
-  .catch(function(e){toast("No se pudo abrir la camara: "+e.name+". Puedes usar un archivo de video.")});}
+  .then(function(st){var v=$("cam");stop();v.srcObject=st;S.video.stream=st;return v.play()})
+  .then(function(){begin($("cam"),"camara",true);cams()})
+  .catch(function(e){stop();toast("No se pudo abrir la camara: "+e.name+". Puedes usar un archivo de video.")});}
 function startFile(f){var v=$("cam");if(S.video.stream){S.video.stream.getTracks().forEach(function(t){t.stop()});S.video.stream=null}
   v.srcObject=null;v.src=URL.createObjectURL(f);v.loop=true;v.muted=true;
   v.onloadeddata=function(){v.play();begin(v,"archivo de video")};

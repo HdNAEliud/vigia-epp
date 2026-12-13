@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="vigia-build" content="f4b-1">
+<meta name="vigia-build" content="f4b-2">
 <title>VigIA EPP - Verificacion de equipo de proteccion personal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2545'/%3E%3Cpath d='M6 22h20' stroke='%2360a5fa' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9 21v-4a7 7 0 0 1 14 0v4' fill='%23f97316'/%3E%3Cpath d='M16 10v7' stroke='%23fff7ed' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>
@@ -14,7 +14,7 @@ var d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matche
 document.documentElement.dataset.theme=d?"dark":"light";document.documentElement.dataset.mode=m;
 if(p.motion===false)document.documentElement.dataset.motion="reduced";}catch(e){}})();
 </script>
-<link rel="stylesheet" href="styles.css?v=f4b-1">
+<link rel="stylesheet" href="styles.css?v=f4b-2">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -177,7 +177,7 @@ if(p.motion===false)document.documentElement.dataset.motion="reduced";}catch(e){
   </main>
 </div>
 
-<footer class="foot">Sistema de apoyo al personal de seguridad, no lo reemplaza. Sin identificacion biometrica. <b>·</b> Modelo de dos etapas con memoria temporal explicita.<span id="ver" class="ver">frontend f4b-1</span></footer>
+<footer class="foot">Sistema de apoyo al personal de seguridad, no lo reemplaza. Sin identificacion biometrica. <b>·</b> Modelo de dos etapas con memoria temporal explicita.<span id="ver" class="ver">frontend f4b-2</span></footer>
 
 <div id="scrim" class="scrim hidden"></div>
 <aside id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="dwTitle">
@@ -187,7 +187,7 @@ if(p.motion===false)document.documentElement.dataset.motion="reduced";}catch(e){
 <div id="toast" class="toast hidden" role="status"><span id="toastMsg"></span><button id="btnUndo" class="btn undo hidden" type="button">Deshacer</button></div>
 <div id="live" class="sr" aria-live="polite"></div>
 
-<script src="app.js?v=f4b-1"></script>
+<script src="app.js?v=f4b-2"></script>
 <script>
 /* Vigia de arranque: si app.js no cargo o quedo desactualizado respecto a este HTML,
    el fallo se hace visible en la pagina en lugar de romper la interfaz en silencio. */
@@ -196,7 +196,7 @@ setTimeout(function(){
   var b=document.getElementById("bootWarn");
   if(!b)return;
   b.classList.remove("hidden");
-  b.textContent="app.js no cargo o esta desactualizado respecto a index.html (build esperado f4b-1). Recarga con Ctrl+F5; si persiste, el deploy sirve archivos viejos: verifica /app.js?v=f4b-1 en el servidor.";
+  b.textContent="app.js no cargo o esta desactualizado respecto a index.html (build esperado f4b-2). Recarga con Ctrl+F5; si persiste, el deploy sirve archivos viejos: verifica /app.js?v=f4b-2 en el servidor.";
 },1500);
 </script>
 </body>
