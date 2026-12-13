@@ -1,0 +1,143 @@
+{
+  "generado": "2026-12-13T02:04:16.403Z",
+  "frontend": "f4b-1",
+  "build": "f3-ses-1",
+  "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "viewport": 1697,
+  "integridad": {
+    "html": "f4b-1",
+    "js": "f4b-1",
+    "css": "cargado",
+    "faltantes": [],
+    "ok": true
+  },
+  "criterios": [
+    {
+      "criterio": "Integridad de archivos",
+      "esperado": "index = app = css",
+      "observado": "f4b-1 / f4b-1 / cargado",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V1 errores de consola",
+      "esperado": "0 desde la carga",
+      "observado": "0",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V1 pastilla /health",
+      "esperado": "build no nulo y rss numerico",
+      "observado": "f3-ses-1 / 78.4",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V5 sin scroll horizontal",
+      "esperado": "scrollWidth <= clientWidth",
+      "observado": "1707 <= 1707 @1707px",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V5 objetivos tactiles",
+      "esperado": ">= 44 px",
+      "observado": "44 px",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "T1 contraste texto",
+      "esperado": ">= 4.5",
+      "observado": "14.40:1",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "T1 contraste veredicto",
+      "esperado": ">= 3.0 grafico",
+      "observado": "verde 5.15 / rojo 3.51",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V7 favicon inline",
+      "esperado": "data URI presente",
+      "observado": "data:image/svg+xml,%3C",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "T2 tema persistido",
+      "esperado": "clave vigia.prefs",
+      "observado": "ausente",
+      "estado": "FAIL"
+    },
+    {
+      "criterio": "V6.1 sesiones sin cambio",
+      "esperado": "0",
+      "observado": "0",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V6.1 incidencias sin cambio",
+      "esperado": "0",
+      "observado": "0",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V6.1 mismo proceso (RSS)",
+      "esperado": "sube o se mantiene cargado",
+      "observado": "78.4 → 207.6",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V6.2 control positivo",
+      "esperado": "+0 incidencias, +1 sesion",
+      "observado": "+0 / +1",
+      "estado": "PASS"
+    },
+    {
+      "criterio": "V6.2 flanco por cuadro",
+      "esperado": "k=3/n=5",
+      "observado": "[0,0,0]",
+      "estado": "FAIL"
+    }
+  ],
+  "v6": {
+    "run": "vigia-v6-1797127443579-8g95e",
+    "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "h0": {
+      "estado": "ok",
+      "servicio": "vigia-epp-api",
+      "version": "0.1.0",
+      "build": "f3-ses-1",
+      "rss_mb": 78.4,
+      "active_sessions": 0,
+      "incidents_total": 0
+    },
+    "h1": {
+      "estado": "ok",
+      "servicio": "vigia-epp-api",
+      "version": "0.1.0",
+      "build": "f3-ses-1",
+      "rss_mb": 207.6,
+      "active_sessions": 0,
+      "incidents_total": 0
+    },
+    "h2": {
+      "estado": "ok",
+      "servicio": "vigia-epp-api",
+      "version": "0.1.0",
+      "build": "f3-ses-1",
+      "rss_mb": 207.6,
+      "active_sessions": 1,
+      "incidents_total": 0
+    },
+    "alerts_por_cuadro": [
+      0,
+      0,
+      0
+    ]
+  },
+  "foto": null,
+  "video": {
+    "sesion": null,
+    "cuadros": 0,
+    "alertas": 0,
+    "ms": null
+  }
+}
