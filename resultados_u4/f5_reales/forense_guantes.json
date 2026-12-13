@@ -1,0 +1,624 @@
+[
+  {
+    "conf": 0.2,
+    "archivo": "img_001_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_002_completo.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_003_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_004_completo.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_005_sin_casco.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_006_sin_casco.jpg",
+    "n_total": 0,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": []
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_007_sin_casco.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_008_sin_casco.jpg",
+    "n_total": 0,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": []
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_009_sin_chaleco.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_010_sin_chaleco.jpg",
+    "n_total": 2,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.3042,
+    "altos_gloves_px": [
+      273.8
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_011_sin_guantes.jpg",
+    "n_total": 3,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.3003,
+    "altos_gloves_px": [
+      144.2
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.2,
+    "archivo": "img_012_sin_guantes.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_001_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_002_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_003_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_004_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_005_sin_casco.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_006_sin_casco.jpg",
+    "n_total": 0,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": []
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_007_sin_casco.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_008_sin_casco.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_009_sin_chaleco.jpg",
+    "n_total": 1,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_010_sin_chaleco.jpg",
+    "n_total": 2,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.3042,
+    "altos_gloves_px": [
+      273.8
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_011_sin_guantes.jpg",
+    "n_total": 3,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.3003,
+    "altos_gloves_px": [
+      144.2
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.1,
+    "archivo": "img_012_sin_guantes.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_001_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_002_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_003_completo.jpg",
+    "n_total": 4,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "People",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_004_completo.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_005_sin_casco.jpg",
+    "n_total": 2,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0767,
+    "altos_gloves_px": [
+      281.6
+    ],
+    "clases": [
+      "Gloves",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_006_sin_casco.jpg",
+    "n_total": 3,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0716,
+    "altos_gloves_px": [
+      130.1
+    ],
+    "clases": [
+      "Gloves",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_007_sin_casco.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "People",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_008_sin_casco.jpg",
+    "n_total": 3,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0818,
+    "altos_gloves_px": [
+      142.1
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_009_sin_chaleco.jpg",
+    "n_total": 2,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0536,
+    "altos_gloves_px": [
+      346.8
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_010_sin_chaleco.jpg",
+    "n_total": 2,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.3042,
+    "altos_gloves_px": [
+      273.8
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_011_sin_guantes.jpg",
+    "n_total": 3,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.3003,
+    "altos_gloves_px": [
+      144.2
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.05,
+    "archivo": "img_012_sin_guantes.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_001_completo.jpg",
+    "n_total": 4,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0123,
+    "altos_gloves_px": [
+      127.6
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_002_completo.jpg",
+    "n_total": 5,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0349,
+    "altos_gloves_px": [
+      73.4
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_003_completo.jpg",
+    "n_total": 4,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Hardhat",
+      "People",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_004_completo.jpg",
+    "n_total": 3,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "Goggles",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_005_sin_casco.jpg",
+    "n_total": 3,
+    "n_gloves": 2,
+    "conf_max_gloves": 0.0767,
+    "altos_gloves_px": [
+      281.6,
+      75.0
+    ],
+    "clases": [
+      "Gloves",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_006_sin_casco.jpg",
+    "n_total": 4,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0716,
+    "altos_gloves_px": [
+      130.1
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_007_sin_casco.jpg",
+    "n_total": 2,
+    "n_gloves": 0,
+    "conf_max_gloves": null,
+    "altos_gloves_px": [],
+    "clases": [
+      "People",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_008_sin_casco.jpg",
+    "n_total": 6,
+    "n_gloves": 2,
+    "conf_max_gloves": 0.0818,
+    "altos_gloves_px": [
+      142.1,
+      320.7
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_009_sin_chaleco.jpg",
+    "n_total": 6,
+    "n_gloves": 1,
+    "conf_max_gloves": 0.0536,
+    "altos_gloves_px": [
+      346.8
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "People",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_010_sin_chaleco.jpg",
+    "n_total": 6,
+    "n_gloves": 3,
+    "conf_max_gloves": 0.3042,
+    "altos_gloves_px": [
+      273.8,
+      132.9,
+      101.0
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_011_sin_guantes.jpg",
+    "n_total": 6,
+    "n_gloves": 3,
+    "conf_max_gloves": 0.3003,
+    "altos_gloves_px": [
+      144.2,
+      224.5,
+      389.3
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "Safety Vest"
+    ]
+  },
+  {
+    "conf": 0.01,
+    "archivo": "img_012_sin_guantes.jpg",
+    "n_total": 9,
+    "n_gloves": 3,
+    "conf_max_gloves": 0.0126,
+    "altos_gloves_px": [
+      101.2,
+      135.9,
+      103.9
+    ],
+    "clases": [
+      "Gloves",
+      "Hardhat",
+      "People",
+      "Safety Vest"
+    ]
+  }
+]

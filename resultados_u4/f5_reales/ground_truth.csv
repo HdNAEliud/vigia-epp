@@ -1,0 +1,13 @@
+archivo,casco,chaleco,guantes,nota
+img_001_completo.jpg,si,si,si,frente 3m sol a favor
+img_002_completo.jpg,si,si,si,6-8m cuerpo completo
+img_003_completo.jpg,si,si,si,contraluz 4m
+img_004_completo.jpg,si,si,si,sombra interior 3m
+img_005_sin_casco.jpg,no,si,si,mismo encuadre que 001
+img_006_sin_casco.jpg,no,si,si,6-8m
+img_007_sin_casco.jpg,no,si,si,contraluz 4m
+img_008_sin_casco.jpg,no,si,si,perfil 45 grados 3m
+img_009_sin_chaleco.jpg,si,no,si,frente 3m camisa normal
+img_010_sin_chaleco.jpg,si,no,si,6m
+img_011_sin_guantes.jpg,si,si,no,frente 3m manos abiertas
+img_012_sin_guantes.jpg,si,si,no,6m manos visibles

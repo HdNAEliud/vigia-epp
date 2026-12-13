@@ -1,0 +1,35 @@
+﻿{
+    "frame_id":  null,
+    "session_id":  null,
+    "persons":  [
+                    {
+                        "person_index":  0,
+                        "bbox":  [
+                                     226.85,
+                                     17.49,
+                                     714.58,
+                                     1263.25
+                                 ],
+                        "present":  [
+                                        "Safety Vest"
+                                    ],
+                        "missing":  [
+                                        "Hardhat",
+                                        "Gloves"
+                                    ],
+                        "compliant":  false,
+                        "epp_indices":  [
+                                            0
+                                        ]
+                    }
+                ],
+    "alerts":  [
+
+               ],
+    "unassigned_epp":  0,
+    "metadata":  {
+                     "width":  960,
+                     "height":  1280,
+                     "n_persons":  1
+                 }
+}
