@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Actualizado | 2026-12-13 (handoff final de sesión; F6-0 cerrado) |
+| Actualizado|2026-12-14 (cierre F6-1)|
 | Estado | U4 EN CURSO (F6) |
 | Fase actual | F0 a F5 CERRADAS; F4 con fix f4b-2 verificado en local y live (H30 cerrado) |
-| Bloque siguiente | F6-1 notebook paralelo; después F6-2 video y capturas, F6-3 reporte, F6-4 ensayo |
+| Bloque siguiente|F6-2 video y capturas (operador, en paralelo); F6-3 reporte; F6-4 ensayo|
 | Entrega final U4 | Reporte PDF: 2026-12-14. Presentación en vivo: miércoles 2026-12-16 |
 | Repo | https://github.com/HdNAEliud/vigia-epp · rama main |
 | HEAD confirmado en remoto | 5e1ab6c (fix f4b-2 + reorganización). Commit docs posterior con arquitectura real y evidencia live: hash [PENDIENTE: confirmar con git --no-pager log --oneline -8] |
@@ -121,7 +121,7 @@
 | F4 | Frontend web completo | CERRADA 2026-12-13 (59b3384 + 5e1ab6c + docs live; f4b-2 en producción) |
 | F5 | Datos y video reales + métricas | CERRADA 2026-12-13 (f64a513; C3 FAIL como H27; H28, H29) |
 | F6-0 | Datos administrativos, logo, plantilla, esquemas | CERRADA 2026-12-13 |
-| F6-1 | Notebook paralelo notebooks/U4A3_proyecto.ipynb | PENDIENTE (siguiente bloque) |
+| F6-1 | Notebook paralelo notebooks/U4A3_proyecto.ipynb | CERRADA 2026-12-14 (commit [hash por confirmar]) |
 | F6-2 | Video de demo <=5 min + capturas frescas | PENDIENTE (operador, en paralelo) |
 | F6-3 | Reporte docs/U4A3.22ISC006.pdf sobre plantilla | PENDIENTE |
 | F6-4 | Guion, ensayo cronometrado, plan B (equipo) | PENDIENTE |
@@ -238,7 +238,9 @@
   (conf 0.3042 no asignado), falso positivo contenido img_011 (conf 0.3003). Escala
   descartada (altos 130.1-346.8 px canónicos). Causa: apariencia fuera de distribución
   (nitrilo azul marino, puño blanco, exterior). NO se mueven D12 ni asociación. Demo: casco
-  y chaleco para dato nuevo; guantes positivos con PPE-104/PPE-110.
+  y chaleco para dato nuevo; guantes positivos con PPE-104/PPE-110 Espejo F6-1: concordancia 
+  cruda pre-asociación [2,2,6,7]; el 9/12 de 0.01 es lectura a nivel persona (espurias GT-no sin asignar);
+  a 0.20 ambas lecturas 2/12. Altos canónicos 130.1-346.8 px = cajas con conf >= 0.05.
 - **H28 —** Video horizontal 1280 px: letterbox limitado por ancho (r=0.5) deja persona
   ~323-337 px en tensor vs ~548-623 de fotos verticales; cuadros base leídos no compliant.
   Mitigación validada: vertical 1080x1440 (persona 1122 px en marco 960x1280, ~561 en tensor).
@@ -252,6 +254,10 @@
   Fix: stop() antes de adquirir, asignación después, begin(el,label,true), catch con stop().
   K1-K6 local PASS (108 cuadros, 139 ms). L1-L3 live PASS (integridad f4b-2; video 6 cuadros,
   1 alerta por flanco, 1282 ms; Detener libera). Marcadores f4b-2 en trío y ?v= (D16).
+-  **H31 —** Colapso de confianza Hardhat en dato nuevo (espejo F6-1): 3 fallos de casco en imágenes 
+  completas (img_002, img_003, img_004) con conf bajo D12 0.35 (dos sin caja ni a 0.20; una con caja 
+  en [0.20, 0.35)); cero misses totales a conf 0.01; misma familia de apariencia fuera de distribución 
+  que H27; sin movimiento de umbrales.
 
 ---
 
@@ -353,8 +359,8 @@ extremo a extremo 97.1 ms.
   recuperación sin recarga). FAIL de protocolo documentados como ronda 1.
 - F5: 12 fotos + 2 personas + video; GT antes del modelo; casco 9/12 (5/8 y 4/4), chaleco
   10/12 (8/10 y 2/2), guantes 2/12 (0/10 y 2/2), veredicto 8/12; recall "sin EPP" 8/8,
-  precisión 8/12, cero falsos "cumple"; latencia 12/12, primera 2518 ms, régimen mediana
-  1322 max 1508; video vertical 1 alerta id=3 pista 0 cuadro 3; W1-W4 PASS.
+  precisión 8/12, cero falsos "cumple"; latencia 12/12, primera 2518 ms, régimen mediana 1297 max 1508 (F6-1: el 1322 original era
+  mediana de ordenados sin el mínimo, no sin la primera llamada); video vertical 1 alerta id=3 pista 0 cuadro 3; W1-W4 PASS.
 - Fix f4b-2 local: K1 108 cuadros, 139 ms, incidencias 13 y 14; K2-K6 PASS; marcadores 6/2/1.
   Incidencia 18 (video, pista 0, cuadro 3, [Gloves], bbox ~1082 px en marco 1280) = H27 en
   dirección segura, no acierto de GT.
@@ -452,7 +458,7 @@ extremo a extremo 97.1 ms.
 
 - [ ] Confirmar hash del commit docs posterior a 5e1ab6c (git --no-pager log --oneline -8).
 - [ ] video_metadata.txt: SHA256 y duración del vertical (Shell.Application; ffmpeg ausente).
-- [ ] F6-1 notebook con salidas; figuras en resultados_u4/f6_figuras/.
+- [x] F6-1 notebook con salidas; figuras en resultados_u4/f6_figuras/.
 - [ ] F6-2 video <=5 min + capturas frescas; renombrar solo las capturas citadas como figura.
 - [ ] F6-3 reporte .docx sobre plantilla y .pdf; python-docx instalado y pineado.
 - [ ] F6-4 guion y ensayo cronometrado (Rosa Karina y Lehidy); plan B sin red y de demo.
@@ -504,3 +510,10 @@ extremo a extremo 97.1 ms.
 - **2026-12-13 (sexta) |** HANDOFF FINAL: PROYECTO.md regenerado con estados live, F6-0,
   esquemas 6.7 y pendientes depurados; PROMPT_INVOCACION_U4_F6_CIERRE.md emitido para la
   sesión que ejecuta F6-1 a F6-4 (notebook, video, reporte, ensayo).
+- **"2026-12-14 (séptima) |** F6-1 cerrado: notebook espejo con salidas (celdas 1-8, 6b,
+  7b y notas); figuras fig_f6_latencias_f5.png y fig_f6_barrido_h27.png; espejos PASS: F5
+  por elemento (9/10/2/8 de 12), encuadre 8/8 y 8/12 con 0 FN, latencias 2518/1297/1508,
+  barrido H27 crudo [2,2,6,7] reconciliado con lectura persona, test U4 vs U3 (micro 0.7250/0.6591/0.6905),
+  asociación 121/4/117/19 y 9/14 con causas, histéresis 14 a 1 (92.9 %); corrección documental
+  mediana régimen 1297; H31; auditoria_d12 sin json (6/10 y 10/10 quedan como documentados H17); 
+  pines pandas/matplotlib."
