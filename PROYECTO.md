@@ -2,14 +2,15 @@
 
 | Campo | Valor |
 |---|---|
-| Actualizado|2026-12-14 (cierre F6-1)|
+| Actualizado|2026-12-14 (cierre F6-3; reporte docx y pdf en repo)|
 | Estado | U4 EN CURSO (F6) |
-| Fase actual | F0 a F5 CERRADAS; F4 con fix f4b-2 verificado en local y live (H30 cerrado) |
-| Bloque siguiente|F6-2 video y capturas (operador, en paralelo); F6-3 reporte; F6-4 ensayo|
+| Fase actual|F0 a F5 CERRADAS; F6-1 y F6-3 CERRADAS; F4 con fix f4b-2 verificado en local y live (H30 cerrado)|
+| Bloque siguiente|F6-2 video y capturas (operador); F6-4 guion, ensayo cronometrado y plan B (equipo); briefing de exposicion para co-expositoras|
 | Entrega final U4 | Reporte PDF: 2026-12-14. Presentación en vivo: miércoles 2026-12-16 |
 | Repo | https://github.com/HdNAEliud/vigia-epp · rama main |
-| HEAD confirmado en remoto | 5e1ab6c (fix f4b-2 + reorganización). Commit docs posterior con arquitectura real y evidencia live: hash [PENDIENTE: confirmar con git --no-pager log --oneline -8] |
-| Commits de referencia | 10287e3 (2.3) · 1d8f4d1 (2.4) · 34e5d5d (F3-3.1) · 306e5dc (F3-3.2) · 91d62b6 (F3-3.3) · 350d9d0 (H20) · f3f54dc (H21) · 8cc026e (F3-3.4) · 0db2a56 (docs 3.4) · e8cc2ea (F3-3.5) · 672f040 (F3) · 487a518 (F4-4.1 v1) · d9bb527 y 38dfdd6 (trío f4b-1) · f64a513 (forense F5 + arquitectura vacía) · 59b3384 (cierre verificación F4) · 5e1ab6c (fix f4b-2 + reorganización) · [docs live: hash pendiente] |
+| | HEAD confirmado en remoto|db4277a (cierre F6-1). Commit docs posterior a 5e1ab6c con arquitectura real y evidencia live: a248d64. Handoff F6-0: 6f2cda6. Cierre F6-3: [hash por confirmar       
+  con  git --no-pager log --oneline -3]| | 5e1ab6c (fix f4b-2 + reorganización). Commit docs posterior con arquitectura real y evidencia live: hash [PENDIENTE: confirmar con git --no-pager log  --oneline -8] |
+| Commits de referencia | 10287e3 (2.3) · 1d8f4d1 (2.4) · 34e5d5d (F3-3.1) · 306e5dc (F3-3.2) · 91d62b6 (F3-3.3) · 350d9d0 (H20) · f3f54dc (H21) · 8cc026e (F3-3.4) · 0db2a56 (docs 3.4) · e8cc2ea (F3-3.5) · 672f040 (F3) · 487a518 (F4-4.1 v1) · d9bb527 y 38dfdd6 (trío f4b-1) · f64a513 (forense F5 + arquitectura vacía) · 59b3384 (cierre verificación F4) · 5e1ab6c (fix f4b-2 + reorganización) · a248d64 (docs live + arquitectura real) · 6f2cda6 (handoff F6-0) · db4277a (cierre F6-1) · [F6-3: hash pendiente] |
 | No. de control | 22ISC006 = Eliud Aram Gámez Ramos |
 
 > **SESIÓN NUEVA / OTRA IA:** lee este archivo COMPLETO antes de proponer o tocar nada.
@@ -76,7 +77,7 @@
 - onnxruntime 1.20.1, fastapi 0.115.6, uvicorn 0.34.0, pillow 11.1.0, numpy 2.1.3,
   opencv-python-headless 5.1.0.95 (D13, pin corregido en H20). Sin TensorFlow (D5).
 - Entrenamiento fijado en requirements-dev.txt (torch, torchvision, ultralytics 8.4.231,
-  ipykernel, tf2onnx, onnx, opencv, pyyaml). python-docx se instalará y pineará en F6-3.
+  ipykernel, tf2onnx, onnx, opencv, pyyaml). python-docx==1.2.0 pineado (F6-3); pandas==2.2.3 y matplotlib==3.10.0 pineados (F6-1).
 
 ### 2.3 Nube
 
@@ -121,9 +122,9 @@
 | F4 | Frontend web completo | CERRADA 2026-12-13 (59b3384 + 5e1ab6c + docs live; f4b-2 en producción) |
 | F5 | Datos y video reales + métricas | CERRADA 2026-12-13 (f64a513; C3 FAIL como H27; H28, H29) |
 | F6-0 | Datos administrativos, logo, plantilla, esquemas | CERRADA 2026-12-13 |
-| F6-1 | Notebook paralelo notebooks/U4A3_proyecto.ipynb | CERRADA 2026-12-14 (commit [hash por confirmar]) |
+| F6-1 |Notebook paralelo notebooks/U4A3_proyecto.ipynb|CERRADA 2026-12-14 (db4277a)|
 | F6-2 | Video de demo <=5 min + capturas frescas | PENDIENTE (operador, en paralelo) |
-| F6-3 | Reporte docs/U4A3.22ISC006.pdf sobre plantilla | PENDIENTE |
+| F6-3 | Reporte docs/U4A3.22ISC006.pdf sobre plantilla|CERRADA 2026-12-14 (commit [hash F6-3]); docx 10,189,565 B y pdf 26 paginas exportados con Word|
 | F6-4 | Guion, ensayo cronometrado, plan B (equipo) | PENDIENTE |
 
 ---
@@ -174,7 +175,8 @@
   fija); narrativa que trabaja CON H27 (Falta Guantes y UNA alerta; quitar/agregar casco);
   cierre con PPE-104 verde y Histórico. Video vertical 1080x1440 como material y seguro.
   Exposición y guion: Rosa Karina y Lehidy. Video de demo tope 5 min, grabado por Eliud.
-
+- **D19 —** Reporte U4 ampliado por decision del equipo 2026-12-13: figuras identificadas
+  con fuente y significado y espaciado 1.5; sustituye la restriccion de dos figuras de F6-0
 ---
 
 ## 5. Hallazgos documentados (material del reporte U4)
@@ -301,6 +303,11 @@
   commit docs posterior a 5e1ab6c; el blob de f64a513 estaba vacío (e69de29) y quedó
   corregido. Encabezado actualizado a f4b-2 / f3-ses-1 / 5e1ab6c.
 - **Portada:** docs/assets/logo_itse.png; docs/plantilla_reporte.docx.
+- **Reporte U4**: generar_reporte_u4.py (v2 reproducible), docs/U4A3.22ISC006.docx
+  (10,189,565 B) y docs/U4A3.22ISC006.pdf (26 paginas, export Word con indice
+  actualizado). Figuras canonicas en resultados_u4/f6_figuras/: fig_f1_app.png,
+  fig_f5_local_f4b2.png, fig_f6_y1_offline_foto.png, fig_f7_y1_offline_historico.png,
+  fig_f6_latencias_f5.png, fig_f6_barrido_h27.png.
 
 ### 6.2 Fuera de Git (pesados o ignorados)
 
@@ -315,11 +322,9 @@
 
 ### 6.3 Por generar
 
-- notebooks/U4A3_proyecto.ipynb con salidas (F6-1).
-- docs/U4A3.22ISC006.docx y .pdf sobre plantilla (F6-3).
-- Video de demo <=5 min y capturas frescas (F6-2); guion y ensayo (F6-4, equipo).
-- resultados_u4/f5_reales/video_metadata.txt; figuras del notebook en
-  resultados_u4/f6_figuras/; identificación de capturas genéricas citadas como figura.
+- Video de demo <=5 min y capturas frescas (F6-2); guion, ensayo y plan B (F6-4, equipo).
+- resultados_u4/f5_reales/video_metadata.txt (SHA256 y duracion del vertical).
+- Briefing de exposicion para co-expositoras (insumo de diapositivas y guion).
 
 ### 6.4 Nota de unidades
 
@@ -404,7 +409,7 @@ extremo a extremo 97.1 ms.
 
 | # | Criterio | Pts | Estado |
 |---|---|---|---|
-| 1 | Entrega puntual del proyecto completo | 2 | F6-3 (reporte 2026-12-14) |
+| 1|Entrega puntual del proyecto completo|2|CERRADO: PDF exportado y commiteado 2026-12-14 (F6-3)|
 | 2 | Modelo final integrado (+ RNN si aplica) | 4 | CERRADO: D1+D11+D12+D13; D3 medida; D2; sin LSTM/GRU justificado |
 | 3 | Modelo/API desplegado en la nube | 5 | CERRADO: live f3-ses-1 |
 | 4 | Arquitectura de despliegue documentada | 3 | CERRADO: docs/arquitectura.md con contenido real (commit docs post-5e1ab6c) |
@@ -456,11 +461,11 @@ extremo a extremo 97.1 ms.
 
 ## 9. Pendientes abiertos
 
-- [ ] Confirmar hash del commit docs posterior a 5e1ab6c (git --no-pager log --oneline -8).
+- [x] Hash del commit docs posterior a 5e1ab6c confirmado: a248d64.
 - [ ] video_metadata.txt: SHA256 y duración del vertical (Shell.Application; ffmpeg ausente).
 - [x] F6-1 notebook con salidas; figuras en resultados_u4/f6_figuras/.
 - [ ] F6-2 video <=5 min + capturas frescas; renombrar solo las capturas citadas como figura.
-- [ ] F6-3 reporte .docx sobre plantilla y .pdf; python-docx instalado y pineado.
+- [x] F6-3 reporte .docx y .pdf sobre plantilla; python-docx==1.2.0 pineado.
 - [ ] F6-4 guion y ensayo cronometrado (Rosa Karina y Lehidy); plan B sin red y de demo.
 - [ ] Copiar captura del requerimiento PRO de HF a resultados_u4 (H6).
 - [ ] Firestore: por defecto NO, trabajo futuro (D6).
@@ -478,8 +483,10 @@ extremo a extremo 97.1 ms.
 | F3 | CERRADA 2026-12-12 | 672f040 | API completa; paridad; D3 medida; H22; SQLite; live f3-ses-1 |
 | F4 | CERRADA 2026-12-13 | 59b3384 + 5e1ab6c + docs live | CU1/CU2/CU3; verificación completa; H30 fix f4b-2 local y live |
 | F5 | CERRADA 2026-12-13 | f64a513 | Datos propios; H27/H28/H29; recall sin EPP 8/8 |
-| F6-0 | CERRADA 2026-12-13 | (este handoff) | Fechas, roles, logo, plantilla, esquemas |
-| F6-1..4 | PENDIENTE | — | Notebook, video, reporte, ensayo |
+| F6-0| CERRADA 2026-12-13|6f2cda6|Fechas, roles, logo, plantilla, esquemas|
+| F6-1|CERRADA 2026-12-14|db4277a|Notebook espejo con salidas; 2 figuras; reconciliaciones; H31|
+| F6-3|CERRADA 2026-12-14|[hash]|Reporte ampliado docx y pdf; generador v2; D19|
+| F6-2, F6-4|PENDIENTE|—|Video y capturas; guion, ensayo y plan B|
 
 ---
 
@@ -517,3 +524,12 @@ extremo a extremo 97.1 ms.
   asociación 121/4/117/19 y 9/14 con causas, histéresis 14 a 1 (92.9 %); corrección documental
   mediana régimen 1297; H31; auditoria_d12 sin json (6/10 y 10/10 quedan como documentados H17); 
   pines pandas/matplotlib."
+- **2026-12-14 (octava) |** F6-3 cerrado: generar_reporte_u4.py v2 sobre plantilla (portada U4
+con fecha 14/12/2026, cuerpo U1 eliminado, estilos propios); 182 parrafos, 13 tablas y
+8 figuras identificadas con fuente (D19); espaciado 1.5 y salto de pagina por seccion;
+docx 10,189,565 B; PDF 26 paginas exportado con Word. El indice de la plantilla vive en
+un content control (w:sdt) fuera de doc.paragraphs: Word lo actualizo al exportar y quedo
+con la paginacion U4 correcta; no se elimina desde python-docx. Capturas citadas con
+copia canonica en f6_figuras. Pin python-docx==1.2.0. Hash docs live confirmado a248d64;
+handoff F6-0 6f2cda6; F6-1 db4277a. Pendientes: F6-2 video y capturas, F6-4 ensayo,
+briefing de exposicion y video_metadata.txt.
