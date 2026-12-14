@@ -1,10 +1,10 @@
-# generar_reporte_u4.py v2 — reporte U4 ampliado con espaciado y figuras identificadas (F6-3).
-# Reproducible: python generar_reporte_u4.py
+# generar_reporte_u4.py v4 — reporte U4: sin apendice de correspondencia, URL de repo,
+# titulos negros en negritas. Reproducible: python generar_reporte_u4.py
 from pathlib import Path
 import json
 import shutil
 import docx
-from docx.shared import Inches, Pt
+from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_BREAK, WD_ALIGN_PARAGRAPH
 
 RAIZ = Path(__file__).resolve().parent
@@ -13,6 +13,7 @@ SALIDA = RAIZ / 'docs' / 'U4A3.22ISC006.docx'
 RUTA_F42 = RAIZ / 'resultados_u4' / 'f4_4_2'
 RUTA_F41 = RAIZ / 'resultados_u4' / 'f4_4_1'
 FIGS = RAIZ / 'resultados_u4' / 'f6_figuras'
+REPO_URL = 'https://github.com/HdNAEliud/vigia-epp'
 
 FIG_TRAIN = RAIZ / 'resultados_u4' / 'yolo_train_v1' / 'results.png'
 FIG_CM = RAIZ / 'resultados_u4' / 'yolo_test_v1' / 'confusion_matrix.png'
@@ -50,7 +51,7 @@ print(f"Figura 1 origen: {FIG1_SRC.name} ({FIG1_WHY})")
 
 doc = docx.Document(str(PLANTILLA))
 
-# ---- Espaciado global: interlineado 1.5 y separaciones (solicitud del equipo) ----
+# ---- Espaciado global y titulos negros en negritas (preferencia del equipo, v4) ----
 st = doc.styles['Normal']
 st.paragraph_format.line_spacing = 1.5
 st.paragraph_format.space_after = Pt(8)
@@ -63,6 +64,8 @@ for nombre, antes, desp in [('Heading 1', 18, 8), ('Heading 2', 12, 6)]:
     s.paragraph_format.space_before = Pt(antes)
     s.paragraph_format.space_after = Pt(desp)
     s.paragraph_format.line_spacing = 1.15
+    s.font.color.rgb = RGBColor(0, 0, 0)
+    s.font.bold = True
 
 # ---- Portada ----
 paras = doc.paragraphs
@@ -149,8 +152,9 @@ p('El documento se organiza contra los once criterios de la lista de cotejo de l
   'modelo final integrado (seccion 2), despliegue en la nube (3), arquitectura documentada (4), '
   'aplicacion web (5), pruebas con datos reales (6), limitaciones y trabajo futuro (7), material '
   'y demostracion (8), exposicion y dominio (9), trabajo en equipo (10), conclusiones (11) y '
-  'referencias, con tres apendices: correspondencia con la rubrica, decisiones firmadas y '
-  'hallazgos relevantes.')
+  'referencias, con dos apendices: decisiones firmadas y hallazgos relevantes.')
+p(f'El codigo, las evidencias y la bitacora del proyecto viven en el repositorio publico '
+  f'{REPO_URL} (rama main).')
 
 h1('2. Modelo final integrado')
 h2('2.1 Pipeline de dos etapas y umbrales congelados')
@@ -391,9 +395,9 @@ tabla('Tabla 10. Roles en la Unidad 4.',
         'Revision del reporte contra lista de cotejo; narrativa del modelo'],
        ['Lehidy Itzarely Ibarra Reyes', 'Validacion de evidencias / logistica / co-exposicion',
         'Verificacion criterio por criterio, material de apoyo, plan B sin red, ensayo']])
-p('Todo el trabajo vive en el repositorio Git con bitacora por sesion; cada integrante reviso el '
-  'reporte completo antes de la entrega, y la validacion de evidencias se realizo criterio por '
-  'criterio contra la lista de cotejo.')
+p(f'Todo el trabajo vive en el repositorio publico {REPO_URL} (rama main) con bitacora por '
+  'sesion; cada integrante reviso el reporte completo antes de la entrega, y la validacion de '
+  'evidencias se realizo criterio por criterio contra la lista de cotejo.')
 
 h1('11. Conclusiones')
 bul('El sistema completo esta integrado y vivo: deteccion por persona, API en nube gratuita, '
@@ -426,23 +430,8 @@ for ref in [
 ]:
     doc.add_paragraph(ref, style='Bibliography')
 
-h1('Apendice A. Correspondencia con la lista de cotejo U4')
-tabla('Tabla 11. Criterio de la rubrica contra seccion y evidencia del reporte.',
-      ['#', 'Criterio', 'Seccion / evidencia'],
-      [[1, 'Entrega puntual del proyecto completo', 'Repo main, commit de cierre F6-3'],
-       [2, 'Modelo final integrado (+ RNN si aplica)', 'Seccion 2 (D1, D2, D3, D11, D12, D13)'],
-       [3, 'Modelo/API desplegado en la nube', 'Seccion 3 (Render free, build f3-ses-1, Tabla 3)'],
-       [4, 'Arquitectura de despliegue documentada', 'Seccion 4 y docs/arquitectura.md'],
-       [5, 'Aplicacion web/movil funcional', 'Seccion 5, Tabla 5 y Figuras 4 a 7'],
-       [6, 'Probado con datos reales o nuevos', 'Seccion 6 (F5, H27, H31, Figura 8)'],
-       [7, 'Material de apoyo preparado', 'Seccion 8 (Tabla 9, video, capturas, video vertical)'],
-       [8, 'Demostracion en vivo del sistema', 'Seccion 8 (D18, plan B tres niveles)'],
-       [9, 'Expone con claridad el proyecto', 'Seccion 9 (ensayo cronometrado)'],
-       [10, 'Responde con dominio a preguntas', 'Seccion 9 (ocho preguntas preparadas)'],
-       [11, 'Trabajo en equipo consistente', 'Seccion 10, Tabla 10 y bitacora Git']])
-
-h1('Apendice B. Decisiones firmadas de la Unidad 4')
-tabla('Tabla 12. Decisiones D1 a D18 en una linea.',
+h1('Apendice A. Decisiones firmadas de la Unidad 4')
+tabla('Tabla 11. Decisiones D1 a D19 en una linea.',
       ['ID', 'Decision'],
       [['D1', 'Dos etapas: YOLOv8n fine-tuneado imgsz 640 mas asociacion geometrica EPP a persona'],
        ['D2', 'CNN de U3 como clasificador de escena y respaldo sin personas'],
@@ -461,10 +450,12 @@ tabla('Tabla 12. Decisiones D1 a D18 en una linea.',
        ['D15', 'Traduccion solo en presentacion; ontologia canonica en API y reporte'],
        ['D16', 'Contrato de version de frontend; marcador vigente f4b-2'],
        ['D17', 'Sin Tailwind CDN; styles.css autosuficiente; habilita plan B sin red'],
-       ['D18', 'Demo en vivo con narrativa que trabaja con H27; video vertical como seguro']])
+       ['D18', 'Demo en vivo con narrativa que trabaja con H27; video vertical como seguro'],
+       ['D19', 'Reporte ampliado por decision del equipo: figuras identificadas con fuente, '
+        'espaciado 1.5 y titulos negros en negritas; sustituye la restriccion de dos figuras de F6-0']])
 
-h1('Apendice C. Hallazgos relevantes para el reporte')
-tabla('Tabla 13. Hallazgos con causa y estado.',
+h1('Apendice B. Hallazgos relevantes para el reporte')
+tabla('Tabla 12. Hallazgos con causa y estado.',
       ['ID', 'Hallazgo', 'Causa / estado'],
       [['H17', 'Omision GT de Safety Vest en subconjunto', 'Propiedad del etiquetado; heredada por detector y CNN; mitigacion fuera de alcance'],
        ['H20', 'Pin de opencv por version inexistente', 'Corregido a 5.1.0.95; pinear por version de distribucion'],

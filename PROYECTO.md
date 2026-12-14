@@ -2,15 +2,17 @@
 
 | Campo | Valor |
 |---|---|
-| Actualizado|2026-12-14 (cierre F6-3; reporte docx y pdf en repo)|
+| Actualizado|2026-12-14 (cierre F6-3; reporte v4 docx y pdf en repo)|
 | Estado | U4 EN CURSO (F6) |
-| Fase actual|F0 a F5 CERRADAS; F6-1 y F6-3 CERRADAS; F4 con fix f4b-2 verificado en local y live (H30 cerrado)|
+| Fase actual|F0 a F5 CERRADAS; F4 con fix f4b-2 verificado en local y live   
+  (H30 cerrado)|
 | Bloque siguiente|F6-2 video y capturas (operador); F6-4 guion, ensayo cronometrado y plan B (equipo); briefing de exposicion para co-expositoras|
-| Entrega final U4 | Reporte PDF: 2026-12-14. Presentación en vivo: miércoles 2026-12-16 |
+
 | Repo | https://github.com/HdNAEliud/vigia-epp · rama main |
-| | HEAD confirmado en remoto|db4277a (cierre F6-1). Commit docs posterior a 5e1ab6c con arquitectura real y evidencia live: a248d64. Handoff F6-0: 6f2cda6. Cierre F6-3: [hash por confirmar       
+| HEAD confirmado en remoto|db4277a (cierre F6-1). Commit docs posterior a  
+  5e1ab6c con arquitectura real y evidencia live: a248d64. Handoff F6-0: 6f2cda6. Cierre F6-3: [hash por confirmar con git --no-pager log --oneline -3]|      
   con  git --no-pager log --oneline -3]| | 5e1ab6c (fix f4b-2 + reorganización). Commit docs posterior con arquitectura real y evidencia live: hash [PENDIENTE: confirmar con git --no-pager log  --oneline -8] |
-| Commits de referencia | 10287e3 (2.3) · 1d8f4d1 (2.4) · 34e5d5d (F3-3.1) · 306e5dc (F3-3.2) · 91d62b6 (F3-3.3) · 350d9d0 (H20) · f3f54dc (H21) · 8cc026e (F3-3.4) · 0db2a56 (docs 3.4) · e8cc2ea (F3-3.5) · 672f040 (F3) · 487a518 (F4-4.1 v1) · d9bb527 y 38dfdd6 (trío f4b-1) · f64a513 (forense F5 + arquitectura vacía) · 59b3384 (cierre verificación F4) · 5e1ab6c (fix f4b-2 + reorganización) · a248d64 (docs live + arquitectura real) · 6f2cda6 (handoff F6-0) · db4277a (cierre F6-1) · [F6-3: hash pendiente] |
+| Commits de referencia | 10287e3 (2.3) · 1d8f4d1 (2.4) · 34e5d5d (F3-3.1) · 306e5dc (F3-3.2) · 91d62b6 (F3-3.3) · 350d9d0 (H20) · f3f54dc (H21) · 8cc026e (F3-3.4) · 0db2a56 (docs 3.4) · e8cc2ea (F3-3.5) · 672f040 (F3) · 487a518 (F4-4.1 v1) · d9bb527 y 38dfdd6 (trío f4b-1) · f64a513 (forense F5 + arquitectura vacía) · 59b3384 (cierre verificación F4) · 5e1ab6c (fix f4b-2 + reorganización) · a248d64 (docs live + arquitectura real) · 6f2cda6 (handoff F6-0) · db4277a (cierre F6-1) · · a248d64 (docs live + arquitectura real) · 6f2cda6 (handoff F6-0) · db4277a (cierre F6-1) · [F6-3: hash pendiente] |
 | No. de control | 22ISC006 = Eliud Aram Gámez Ramos |
 
 > **SESIÓN NUEVA / OTRA IA:** lee este archivo COMPLETO antes de proponer o tocar nada.
